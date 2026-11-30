@@ -4,6 +4,14 @@ import "go.mongodb.org/mongo-driver/v2/bson"
 import "github.com/mario-imperato/r3ng-store/store/commons"
 
 // @tpm-schematics:start-region("top-file-section")
+const (
+	semLogPackageContext = "file::"
+	CollectionId         = "file"
+
+	StatusReady       = "ready"
+	StatusToBeDeleted = "to-be-deleted"
+)
+
 // @tpm-schematics:end-region("top-file-section")
 
 type File struct {

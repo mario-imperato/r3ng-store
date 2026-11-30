@@ -2,6 +2,7 @@ package user
 
 import (
 	"encoding/json"
+	"net/http"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -47,6 +48,10 @@ type FormResponseError struct {
 	Field string `json:"field,omitempty" bson:"field,omitempty" yaml:"field,omitempty"`
 	Error string `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
 }
+
+const (
+	FormResponseOK = http.StatusOK
+)
 
 type FormResponse struct {
 	Status      int                 `json:"status,omitempty" bson:"status,omitempty" yaml:"status,omitempty"`

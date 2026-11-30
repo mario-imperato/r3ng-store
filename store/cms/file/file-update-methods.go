@@ -348,6 +348,21 @@ func UpdateWithEnt_refs(p []EntRefStruct) UpdateOption {
 }
 
 // @tpm-schematics:start-region("ent-refs-field-update-section")
+
+func (ud *UpdateDocument) AddToEntRefsSet(p EntRefStruct) *UpdateDocument {
+	ud.AddToSet().Add(func() bson.E {
+		return bson.E{Key: EntRefsFieldName, Value: p}
+	})
+	return ud
+}
+
+func (ud *UpdateDocument) PullFromEntRefsSet(p EntRefStruct) *UpdateDocument {
+	ud.Pull().Add(func() bson.E {
+		return bson.E{Key: EntRefsFieldName, Value: p}
+	})
+	return ud
+}
+
 // @tpm-schematics:end-region("ent-refs-field-update-section")
 
 // SetMetadata No Remarks
@@ -486,6 +501,18 @@ func UpdateWithSys_info(p *commons.SysInfo) UpdateOption {
 }
 
 // @tpm-schematics:start-region("sys-info-field-update-section")
+
+func UpdateWithStatus(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			mName := fmt.Sprintf(SysInfo_StatusFieldName)
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		}
+	}
+}
+
 // @tpm-schematics:end-region("sys-info-field-update-section")
 
 // @tpm-schematics:start-region("bottom-file-section")

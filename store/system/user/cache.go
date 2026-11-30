@@ -45,6 +45,10 @@ func NewCacheResolver(coll *mongo.Collection) CacheResolverFunc {
 	}
 }
 
+func InvalidateSession(code string) {
+	userCache.Delete(code)
+}
+
 func GetFromCache(resolver CacheResolver, code string) (*User, bool) {
 
 	const SemLogContext = "r3ds9-mongodb/user/get-user-from-cache"
