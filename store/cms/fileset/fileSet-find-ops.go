@@ -1,4 +1,4 @@
-package file
+package fileset
 
 import (
 	"context"
@@ -16,9 +16,9 @@ import (
 
 // FindByPk ...
 // @tpm-schematics:start-region("find-by-pk-signature-section")
-func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*File, bool, error) {
+func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*FileSet, bool, error) {
 	// @tpm-schematics:end-region("find-by-pk-signature-section")
-	const semLogContext = "file::find-by-pk"
+	const semLogContext = "file-set::find-by-pk"
 	// @tpm-schematics:start-region("log-event-section")
 	evtTraceLog := log.Trace()
 	evtErrLog := log.Error()
@@ -27,7 +27,7 @@ func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, find
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	ent := File{}
+	ent := FileSet{}
 
 	f := Filter{}
 	// @tpm-schematics:start-region("filter-section")
@@ -57,8 +57,8 @@ func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, find
 	return &ent, true, nil
 }
 
-func FindFirst(collection *mongo.Collection, f *Filter, findOptions *options.FindOptionsBuilder) (*File, error) {
-	const semLogContext = "file::find-first"
+func FindFirst(collection *mongo.Collection, f *Filter, findOptions *options.FindOptionsBuilder) (*FileSet, error) {
+	const semLogContext = "file-set::find-first"
 	fd := f.Build()
 	log.Trace().Str("filter", util.MustToExtendedJsonString(fd, false, false)).Msg(semLogContext)
 
@@ -69,7 +69,7 @@ func FindFirst(collection *mongo.Collection, f *Filter, findOptions *options.Fin
 	}
 
 	if cur.Next(context.Background()) {
-		dto := File{}
+		dto := FileSet{}
 		err = cur.Decode(&dto)
 		if err != nil {
 			return nil, err
@@ -82,7 +82,7 @@ func FindFirst(collection *mongo.Collection, f *Filter, findOptions *options.Fin
 }
 
 func Find(collection *mongo.Collection, f *Filter, withCount bool, findOptions *options.FindOptionsBuilder) (QueryResult, error) {
-	const semLogContext = "file::find"
+	const semLogContext = "file-set::find"
 	fd := f.Build()
 	evtTraceLog := log.Trace().Str("filter", util.MustToExtendedJsonString(fd, false, false))
 	evtErrLog := log.Error().Str("filter", util.MustToExtendedJsonString(fd, false, false))
@@ -111,7 +111,7 @@ func Find(collection *mongo.Collection, f *Filter, withCount bool, findOptions *
 	}
 
 	for cur.Next(context.Background()) {
-		dto := File{}
+		dto := FileSet{}
 		err = cur.Decode(&dto)
 		if err != nil {
 			return qr, err

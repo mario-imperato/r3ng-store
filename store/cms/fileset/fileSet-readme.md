@@ -1,4 +1,4 @@
-### Schema file
+### Schema fileset
 
 <!-- @tpm-schematics:start-region("top-file-section") -->
 <!-- @tpm-schematics:end-region("top-file-section") -->

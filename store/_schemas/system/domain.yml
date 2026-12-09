@@ -22,12 +22,6 @@ attributes:
   type: string
 - name: langs
   type: string
-- name: members
-  type: array
-  item:
-    type: struct
-    struct-ref:
-      name: Member
 - name: apps
   type: array
   item:

@@ -1,9 +1,10 @@
-package file
+package fileset
 
 import (
 	"fmt"
-	"go.mongodb.org/mongo-driver/v2/bson"
 	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 
 	"github.com/mario-imperato/r3ng-store/store/commons"
 )
@@ -30,11 +31,10 @@ type UnsetOption func(uopt *UnsetOptions)
 type UnsetOptions struct {
 	DefaultMode UnsetMode
 	OId         UnsetMode
-	Descr       UnsetMode
+	Caption     UnsetMode
 	Role        UnsetMode
-	BidRef      UnsetMode
 	Metadata    UnsetMode
-	Info        UnsetMode
+	Variants    UnsetMode
 	SysInfo     UnsetMode
 }
 
@@ -56,9 +56,9 @@ func WithOIdUnsetMode(m UnsetMode) UnsetOption {
 		uopt.OId = m
 	}
 }
-func WithDescrUnsetMode(m UnsetMode) UnsetOption {
+func WithCaptionUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
-		uopt.Descr = m
+		uopt.Caption = m
 	}
 }
 func WithRoleUnsetMode(m UnsetMode) UnsetOption {
@@ -66,19 +66,14 @@ func WithRoleUnsetMode(m UnsetMode) UnsetOption {
 		uopt.Role = m
 	}
 }
-func WithBidRefUnsetMode(m UnsetMode) UnsetOption {
-	return func(uopt *UnsetOptions) {
-		uopt.BidRef = m
-	}
-}
 func WithMetadataUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.Metadata = m
 	}
 }
-func WithInfoUnsetMode(m UnsetMode) UnsetOption {
+func WithVariantsUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
-		uopt.Info = m
+		uopt.Variants = m
 	}
 }
 func WithSysInfoUnsetMode(m UnsetMode) UnsetOption {
@@ -104,7 +99,7 @@ func GetUpdateDocumentFromOptions(opts ...UpdateOption) UpdateDocument {
 // Convenience method to create an Update Document from the values of the top fields of the object. The convenience is in the handling
 // the unset because if I pass an empty struct to the update it generates an empty object anyway in the db. Handling the unset eliminates
 // the issue and delete an existing value without creating an empty struct.
-func GetUpdateDocument(obj *File, opts ...UnsetOption) UpdateDocument {
+func GetUpdateDocument(obj *FileSet, opts ...UnsetOption) UpdateDocument {
 
 	uo := &UnsetOptions{DefaultMode: KeepCurrent}
 	for _, o := range opts {
@@ -112,11 +107,10 @@ func GetUpdateDocument(obj *File, opts ...UnsetOption) UpdateDocument {
 	}
 
 	ud := UpdateDocument{}
-	ud.setOrUnsetDescr(obj.Descr, uo.ResolveUnsetMode(uo.Descr))
+	ud.setOrUnsetCaption(obj.Caption, uo.ResolveUnsetMode(uo.Caption))
 	ud.setOrUnsetRole(obj.Role, uo.ResolveUnsetMode(uo.Role))
-	ud.setOrUnsetBid_ref(&obj.BidRef, uo.ResolveUnsetMode(uo.BidRef))
 	ud.setOrUnsetMetadata(obj.Metadata, uo.ResolveUnsetMode(uo.Metadata))
-	ud.setOrUnsetInfo(&obj.Info, uo.ResolveUnsetMode(uo.Info))
+	ud.setOrUnsetVariants(obj.Variants, uo.ResolveUnsetMode(uo.Variants))
 	ud.setOrUnsetSys_info(&obj.SysInfo, uo.ResolveUnsetMode(uo.SysInfo))
 
 	return ud
@@ -158,51 +152,51 @@ func (ud *UpdateDocument) setOrUnsetOId(p bson.ObjectID, um UnsetMode) {
 // @tpm-schematics:start-region("o-id-field-update-section")
 // @tpm-schematics:end-region("o-id-field-update-section")
 
-// SetDescr No Remarks
-func (ud *UpdateDocument) SetDescr(p string) *UpdateDocument {
-	mName := fmt.Sprintf(DescrFieldName)
+// SetCaption No Remarks
+func (ud *UpdateDocument) SetCaption(p string) *UpdateDocument {
+	mName := fmt.Sprintf(CaptionFieldName)
 	ud.Set().Add(func() bson.E {
 		return bson.E{Key: mName, Value: p}
 	})
 	return ud
 }
 
-// UnsetDescr No Remarks
-func (ud *UpdateDocument) UnsetDescr() *UpdateDocument {
-	mName := fmt.Sprintf(DescrFieldName)
+// UnsetCaption No Remarks
+func (ud *UpdateDocument) UnsetCaption() *UpdateDocument {
+	mName := fmt.Sprintf(CaptionFieldName)
 	ud.Unset().Add(func() bson.E {
 		return bson.E{Key: mName, Value: ""}
 	})
 	return ud
 }
 
-// setOrUnsetDescr No Remarks
-func (ud *UpdateDocument) setOrUnsetDescr(p string, um UnsetMode) {
+// setOrUnsetCaption No Remarks
+func (ud *UpdateDocument) setOrUnsetCaption(p string, um UnsetMode) {
 	if p != "" {
-		ud.SetDescr(p)
+		ud.SetCaption(p)
 	} else {
 		switch um {
 		case KeepCurrent:
 		case UnsetData:
-			ud.UnsetDescr()
+			ud.UnsetCaption()
 		case SetData2Default:
-			ud.UnsetDescr()
+			ud.UnsetCaption()
 		}
 	}
 }
 
-func UpdateWithDescr(p string) UpdateOption {
+func UpdateWithCaption(p string) UpdateOption {
 	return func(ud *UpdateDocument) {
 		if p != "" {
-			ud.SetDescr(p)
+			ud.SetCaption(p)
 		} else {
-			ud.UnsetDescr()
+			ud.UnsetCaption()
 		}
 	}
 }
 
-// @tpm-schematics:start-region("descr-field-update-section")
-// @tpm-schematics:end-region("descr-field-update-section")
+// @tpm-schematics:start-region("caption-field-update-section")
+// @tpm-schematics:end-region("caption-field-update-section")
 
 // SetRole No Remarks
 func (ud *UpdateDocument) SetRole(p string) *UpdateDocument {
@@ -250,52 +244,6 @@ func UpdateWithRole(p string) UpdateOption {
 // @tpm-schematics:start-region("role-field-update-section")
 // @tpm-schematics:end-region("role-field-update-section")
 
-// SetBid_ref No Remarks
-func (ud *UpdateDocument) SetBid_ref(p *commons.BidTextPair) *UpdateDocument {
-	mName := fmt.Sprintf(BidRefFieldName)
-	ud.Set().Add(func() bson.E {
-		return bson.E{Key: mName, Value: p}
-	})
-	return ud
-}
-
-// UnsetBid_ref No Remarks
-func (ud *UpdateDocument) UnsetBid_ref() *UpdateDocument {
-	mName := fmt.Sprintf(BidRefFieldName)
-	ud.Unset().Add(func() bson.E {
-		return bson.E{Key: mName, Value: ""}
-	})
-	return ud
-}
-
-// setOrUnsetBid_ref No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetBid_ref(p *commons.BidTextPair, um UnsetMode) {
-	if p != nil && !p.IsZero() {
-		ud.SetBid_ref(p)
-	} else {
-		switch um {
-		case KeepCurrent:
-		case UnsetData:
-			ud.UnsetBid_ref()
-		case SetData2Default:
-			ud.UnsetBid_ref()
-		}
-	}
-}
-
-func UpdateWithBid_ref(p *commons.BidTextPair) UpdateOption {
-	return func(ud *UpdateDocument) {
-		if p != nil && !p.IsZero() {
-			ud.SetBid_ref(p)
-		} else {
-			ud.UnsetBid_ref()
-		}
-	}
-}
-
-// @tpm-schematics:start-region("bid-ref-field-update-section")
-// @tpm-schematics:end-region("bid-ref-field-update-section")
-
 // SetMetadata No Remarks
 func (ud *UpdateDocument) SetMetadata(p bson.M) *UpdateDocument {
 	mName := fmt.Sprintf(MetadataFieldName)
@@ -342,51 +290,51 @@ func UpdateWithMetadata(p bson.M) UpdateOption {
 // @tpm-schematics:start-region("metadata-field-update-section")
 // @tpm-schematics:end-region("metadata-field-update-section")
 
-// SetInfo No Remarks
-func (ud *UpdateDocument) SetInfo(p *commons.FileInfo) *UpdateDocument {
-	mName := fmt.Sprintf(InfoFieldName)
+// SetVariants No Remarks
+func (ud *UpdateDocument) SetVariants(p []commons.FileInfo) *UpdateDocument {
+	mName := fmt.Sprintf(VariantsFieldName)
 	ud.Set().Add(func() bson.E {
 		return bson.E{Key: mName, Value: p}
 	})
 	return ud
 }
 
-// UnsetInfo No Remarks
-func (ud *UpdateDocument) UnsetInfo() *UpdateDocument {
-	mName := fmt.Sprintf(InfoFieldName)
+// UnsetVariants No Remarks
+func (ud *UpdateDocument) UnsetVariants() *UpdateDocument {
+	mName := fmt.Sprintf(VariantsFieldName)
 	ud.Unset().Add(func() bson.E {
 		return bson.E{Key: mName, Value: ""}
 	})
 	return ud
 }
 
-// setOrUnsetInfo No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetInfo(p *commons.FileInfo, um UnsetMode) {
-	if p != nil && !p.IsZero() {
-		ud.SetInfo(p)
+// setOrUnsetVariants No Remarks - here2
+func (ud *UpdateDocument) setOrUnsetVariants(p []commons.FileInfo, um UnsetMode) {
+	if len(p) > 0 {
+		ud.SetVariants(p)
 	} else {
 		switch um {
 		case KeepCurrent:
 		case UnsetData:
-			ud.UnsetInfo()
+			ud.UnsetVariants()
 		case SetData2Default:
-			ud.UnsetInfo()
+			ud.UnsetVariants()
 		}
 	}
 }
 
-func UpdateWithInfo(p *commons.FileInfo) UpdateOption {
+func UpdateWithVariants(p []commons.FileInfo) UpdateOption {
 	return func(ud *UpdateDocument) {
-		if p != nil && !p.IsZero() {
-			ud.SetInfo(p)
+		if len(p) > 0 {
+			ud.SetVariants(p)
 		} else {
-			ud.UnsetInfo()
+			ud.UnsetVariants()
 		}
 	}
 }
 
-// @tpm-schematics:start-region("info-field-update-section")
-// @tpm-schematics:end-region("info-field-update-section")
+// @tpm-schematics:start-region("variants-field-update-section")
+// @tpm-schematics:end-region("variants-field-update-section")
 
 // SetSys_info No Remarks
 func (ud *UpdateDocument) SetSys_info(p *commons.SysInfo) *UpdateDocument {

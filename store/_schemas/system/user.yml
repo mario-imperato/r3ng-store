@@ -35,5 +35,5 @@ attributes:
   type: struct
 - name: profile_picture
   struct-ref:
-    name: FileInfo
+    name: FileRef
   type: struct

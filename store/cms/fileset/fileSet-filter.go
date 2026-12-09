@@ -1,4 +1,4 @@
-package file
+package fileset
 
 import (
 	"fmt"

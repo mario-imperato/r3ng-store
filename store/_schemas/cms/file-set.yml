@@ -1,4 +1,4 @@
-name: File
+name: FileSet
 attributes:
 - name: oId
   type: object-id
@@ -10,20 +10,18 @@ attributes:
       value: _id,omitempty
     - name: yaml
       value: _id,omitempty
-- name: descr
+- name: caption
   type: string
 - name: role
   type: string
-- name: bid_ref
-  type: struct
-  struct-ref:
-    name: BidTextPair
 - name: metadata
   type: document
-- name: info
-  type: struct
-  struct-ref:
-    name: FileInfo
+- name: variants
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: FileInfo
 - name: sys_info
   struct-ref:
     name: SysInfo

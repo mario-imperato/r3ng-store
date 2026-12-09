@@ -2,9 +2,8 @@ package domain
 
 import (
 	"fmt"
-	"time"
-
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"time"
 
 	"github.com/mario-imperato/r3ng-store/store/commons"
 )
@@ -36,7 +35,6 @@ type UnsetOptions struct {
 	Name        UnsetMode
 	Description UnsetMode
 	Langs       UnsetMode
-	Members     UnsetMode
 	Apps        UnsetMode
 	SysInfo     UnsetMode
 }
@@ -84,11 +82,6 @@ func WithLangsUnsetMode(m UnsetMode) UnsetOption {
 		uopt.Langs = m
 	}
 }
-func WithMembersUnsetMode(m UnsetMode) UnsetOption {
-	return func(uopt *UnsetOptions) {
-		uopt.Members = m
-	}
-}
 func WithAppsUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.Apps = m
@@ -130,7 +123,6 @@ func GetUpdateDocument(obj *Domain, opts ...UnsetOption) UpdateDocument {
 	ud.setOrUnsetName(obj.Name, uo.ResolveUnsetMode(uo.Name))
 	ud.setOrUnsetDescription(obj.Description, uo.ResolveUnsetMode(uo.Description))
 	ud.setOrUnsetLangs(obj.Langs, uo.ResolveUnsetMode(uo.Langs))
-	ud.setOrUnsetMembers(obj.Members, uo.ResolveUnsetMode(uo.Members))
 	ud.setOrUnsetApps(obj.Apps, uo.ResolveUnsetMode(uo.Apps))
 	ud.setOrUnsetSys_info(&obj.SysInfo, uo.ResolveUnsetMode(uo.SysInfo))
 
@@ -402,52 +394,6 @@ func UpdateWithLangs(p string) UpdateOption {
 
 // @tpm-schematics:start-region("langs-field-update-section")
 // @tpm-schematics:end-region("langs-field-update-section")
-
-// SetMembers No Remarks
-func (ud *UpdateDocument) SetMembers(p []Member) *UpdateDocument {
-	mName := fmt.Sprintf(MembersFieldName)
-	ud.Set().Add(func() bson.E {
-		return bson.E{Key: mName, Value: p}
-	})
-	return ud
-}
-
-// UnsetMembers No Remarks
-func (ud *UpdateDocument) UnsetMembers() *UpdateDocument {
-	mName := fmt.Sprintf(MembersFieldName)
-	ud.Unset().Add(func() bson.E {
-		return bson.E{Key: mName, Value: ""}
-	})
-	return ud
-}
-
-// setOrUnsetMembers No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetMembers(p []Member, um UnsetMode) {
-	if len(p) > 0 {
-		ud.SetMembers(p)
-	} else {
-		switch um {
-		case KeepCurrent:
-		case UnsetData:
-			ud.UnsetMembers()
-		case SetData2Default:
-			ud.UnsetMembers()
-		}
-	}
-}
-
-func UpdateWithMembers(p []Member) UpdateOption {
-	return func(ud *UpdateDocument) {
-		if len(p) > 0 {
-			ud.SetMembers(p)
-		} else {
-			ud.UnsetMembers()
-		}
-	}
-}
-
-// @tpm-schematics:start-region("members-field-update-section")
-// @tpm-schematics:end-region("members-field-update-section")
 
 // SetApps No Remarks
 func (ud *UpdateDocument) SetApps(p []commons.App) *UpdateDocument {

@@ -14,5 +14,5 @@ attributes:
   type: string
 - name: role
   type: string
-- name: file_id
+- name: file_set_id
   type: string

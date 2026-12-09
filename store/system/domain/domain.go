@@ -18,7 +18,6 @@ type Domain struct {
 	Name        string          `json:"name,omitempty" bson:"name,omitempty" yaml:"name,omitempty"`
 	Description string          `json:"description,omitempty" bson:"description,omitempty" yaml:"description,omitempty"`
 	Langs       string          `json:"langs,omitempty" bson:"langs,omitempty" yaml:"langs,omitempty"`
-	Members     []Member        `json:"members,omitempty" bson:"members,omitempty" yaml:"members,omitempty"`
 	Apps        []commons.App   `json:"apps,omitempty" bson:"apps,omitempty" yaml:"apps,omitempty"`
 	SysInfo     commons.SysInfo `json:"sys_info,omitempty" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
 
@@ -27,12 +26,24 @@ type Domain struct {
 }
 
 func (s Domain) IsZero() bool {
-	return s.OId == bson.NilObjectID && s.Bid == "" && s.Et == "" && s.Name == "" && s.Description == "" && s.Langs == "" && len(s.Members) == 0 && len(s.Apps) == 0 && s.SysInfo.IsZero()
+	return s.OId == bson.NilObjectID && s.Bid == "" && s.Et == "" && s.Name == "" && s.Description == "" && s.Langs == "" && len(s.Apps) == 0 && s.SysInfo.IsZero()
 }
 
 type QueryResult struct {
 	Records int      `json:"records,omitempty" bson:"records,omitempty" yaml:"records,omitempty"`
 	Data    []Domain `json:"data,omitempty" bson:"data,omitempty" yaml:"data,omitempty"`
+}
+
+type FormResponseError struct {
+	Field string `json:"field,omitempty" bson:"field,omitempty" yaml:"field,omitempty"`
+	Error string `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
+}
+
+type FormResponse struct {
+	Status      int                 `json:"status,omitempty" bson:"status,omitempty" yaml:"status,omitempty"`
+	Message     string              `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
+	FieldErrors []FormResponseError `json:"fieldErrors,omitempty" bson:"fieldErrors,omitempty" yaml:"fieldErrors,omitempty"`
+	Document    *Domain             `json:"document,omitempty" bson:"document,omitempty" yaml:"document,omitempty"`
 }
 
 // @tpm-schematics:start-region("bottom-file-section")

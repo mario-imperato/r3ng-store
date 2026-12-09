@@ -1,4 +1,4 @@
-package file
+package fileset
 
 import (
 	"fmt"
@@ -8,8 +8,6 @@ import (
 )
 
 // @tpm-schematics:start-region("top-file-section")
-import "github.com/rs/zerolog/log"
-
 // @tpm-schematics:end-region("top-file-section")
 
 func FilterMethodsGoInfo() string {
@@ -61,24 +59,6 @@ func (ca *Criteria) AndOIdIn(p []bson.ObjectID) *Criteria {
 }
 
 // @tpm-schematics:start-region("o-id-field-filter-section")
-
-func (ca *Criteria) AndHexOIdEqTo(oId string) *Criteria {
-	const semLogContext = "mongo-file::and-hex-oid-eq-to"
-	if oId == "" {
-		return ca
-	}
-
-	objId, err := bson.ObjectIDFromHex(oId)
-	if err != nil {
-		log.Error().Err(err).Msg(semLogContext)
-		return ca
-	}
-	mName := fmt.Sprintf(OIdFieldName)
-	c := func() bson.E { return bson.E{Key: mName, Value: objId} }
-	*ca = append(*ca, c)
-	return ca
-}
-
 // @tpm-schematics:end-region("o-id-field-filter-section")
 
 // @tpm-schematics:start-region("bottom-file-section")

@@ -4,6 +4,7 @@ entities:
 - file-name: ./sys-info.yml
 - file-name: ./user-role.yml
 - file-name: ./file-info.yml
+- file-name: ./file-ref.yml
 - file-name: ./code-text-pair.yml
 - file-name: ./bid-text-pair.yml
 - file-name: ./app.yml

@@ -21,7 +21,7 @@ attributes:
 - name: _status
   type: struct
   struct-ref:
-    name: StatusCodeTextPair
+    name: CodeTextPair
 - name: event
   struct-ref:
     name: S3EventRecord

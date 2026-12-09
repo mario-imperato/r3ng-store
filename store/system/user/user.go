@@ -1,9 +1,11 @@
 package user
 
 import (
-	"github.com/mario-imperato/r3ng-store/store/commons"
+	"net/http"
+
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
+import "github.com/mario-imperato/r3ng-store/store/commons"
 
 // @tpm-schematics:start-region("top-file-section")
 import (
@@ -16,6 +18,8 @@ const (
 	EntityType    = "user"
 	StatusActive  = "active"
 	StatusBlocked = "blocked"
+
+	FormResponseOK = http.StatusOK
 )
 
 // @tpm-schematics:end-region("top-file-section")
@@ -30,7 +34,7 @@ type User struct {
 	Password       string             `json:"password,omitempty" bson:"password,omitempty" yaml:"password,omitempty"`
 	Roles          []commons.UserRole `json:"roles,omitempty" bson:"roles,omitempty" yaml:"roles,omitempty"`
 	SysInfo        commons.SysInfo    `json:"sys_info,omitempty" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
-	ProfilePicture commons.FileInfo   `json:"profile_picture,omitempty" bson:"profile_picture,omitempty" yaml:"profile_picture,omitempty"`
+	ProfilePicture commons.FileRef    `json:"profile_picture,omitempty" bson:"profile_picture,omitempty" yaml:"profile_picture,omitempty"`
 
 	// @tpm-schematics:start-region("struct-section")
 	// @tpm-schematics:end-region("struct-section")

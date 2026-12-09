@@ -14,8 +14,6 @@ const (
 	NameFieldName               = "name"
 	DescriptionFieldName        = "description"
 	LangsFieldName              = "langs"
-	MembersFieldName            = "members"
-	Members_IFieldName          = "members.%d"
 	AppsFieldName               = "apps"
 	Apps_IFieldName             = "apps.%d"
 	SysInfoFieldName            = "sys_info"

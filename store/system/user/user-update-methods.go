@@ -2,10 +2,10 @@ package user
 
 import (
 	"fmt"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"time"
 
 	"github.com/mario-imperato/r3ng-store/store/commons"
-	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // @tpm-schematics:start-region("top-file-section")
@@ -548,7 +548,7 @@ func UpdateWithSys_info(p *commons.SysInfo) UpdateOption {
 // @tpm-schematics:end-region("sys-info-field-update-section")
 
 // SetProfile_picture No Remarks
-func (ud *UpdateDocument) SetProfile_picture(p *commons.FileInfo) *UpdateDocument {
+func (ud *UpdateDocument) SetProfile_picture(p *commons.FileRef) *UpdateDocument {
 	mName := fmt.Sprintf(ProfilePictureFieldName)
 	ud.Set().Add(func() bson.E {
 		return bson.E{Key: mName, Value: p}
@@ -566,7 +566,7 @@ func (ud *UpdateDocument) UnsetProfile_picture() *UpdateDocument {
 }
 
 // setOrUnsetProfile_picture No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetProfile_picture(p *commons.FileInfo, um UnsetMode) {
+func (ud *UpdateDocument) setOrUnsetProfile_picture(p *commons.FileRef, um UnsetMode) {
 	if p != nil && !p.IsZero() {
 		ud.SetProfile_picture(p)
 	} else {
@@ -580,7 +580,7 @@ func (ud *UpdateDocument) setOrUnsetProfile_picture(p *commons.FileInfo, um Unse
 	}
 }
 
-func UpdateWithProfile_picture(p *commons.FileInfo) UpdateOption {
+func UpdateWithProfile_picture(p *commons.FileRef) UpdateOption {
 	return func(ud *UpdateDocument) {
 		if p != nil && !p.IsZero() {
 			ud.SetProfile_picture(p)

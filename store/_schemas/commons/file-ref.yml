@@ -1,0 +1,14 @@
+name: FileRef
+attributes:
+- name: caption
+  type: string
+- name: ct
+  type: string
+- name: primary_url
+  type: string
+- name: role
+  type: string
+- name: file_set_id
+  type: string
+- name: num_variants
+  type: int
