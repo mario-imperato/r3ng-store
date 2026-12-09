@@ -1,0 +1,10 @@
+name: CardTextContent
+attributes:
+  - name: lang
+    type: string
+  - name: title
+    type: string
+  - name: excerpt
+    type: string
+  - name: text
+    type: string

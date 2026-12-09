@@ -1,4 +1,4 @@
-name: FileVariant
+name: FileInfo
 attributes:
 - name: ct
   type: string
@@ -6,13 +6,13 @@ attributes:
   type: int
 - name: ht
   type: int
-- name: lks
-  type: string
-- name: bln
-  type: string
-- name: cnt
-  type: string
+- name: bucket_key
+  type: struct
+  struct-ref:
+    name: BucketKeyPair
 - name: url
   type: string
 - name: role
+  type: string
+- name: file_id
   type: string

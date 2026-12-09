@@ -1,0 +1,9 @@
+name: BidTextPair
+attributes:
+- name: bid
+  type: string
+- name: et
+  type: string
+- name: text
+  type: string
+

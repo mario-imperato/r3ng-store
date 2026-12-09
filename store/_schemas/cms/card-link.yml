@@ -1,0 +1,8 @@
+name: CardLink
+attributes:
+  - name: mode
+    type: string
+  - name: page_bid
+    type: string
+  - name: url
+    type: string

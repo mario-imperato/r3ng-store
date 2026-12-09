@@ -1,0 +1,12 @@
+module: github.com/mario-imperato/r3ng-store
+package: github.com/mario-imperato/r3ng-store/store/cms
+imports:
+  - ../commons/schema.yml
+entities:
+- file-name: ./file.yml
+  document: true
+  package: github.com/mario-imperato/r3ng-store/store/cms/file
+
+
+# @tpm-schematics:start-region("bottom-file-section")
+# @tpm-schematics:end-region("bottom-file-section")

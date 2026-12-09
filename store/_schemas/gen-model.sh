@@ -5,20 +5,14 @@
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name SysInfo --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name UserRole --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name App --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileVariant --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileReference --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Address --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileInfo --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BidTextPair --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name ValueTextPair --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name ValueRange --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Note --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Event --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name StatusCodeTextPair --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Activity --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Activities --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BucketKeyPair --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BidKeyPair --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name CodeTextPair --out-dir ../.. --with-format
+
 # api-cms
-tpm-morphia-cli gen entity --schema-file ./apicms/schema.yml --name entRefStruct --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./apicms/schema.yml --name file --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name file --out-dir ../.. --with-format
 
 # api-core
 tpm-morphia-cli gen entity --schema-file ./apicore/schema.yml --name sequence --out-dir ../.. --with-format

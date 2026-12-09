@@ -1,0 +1,10 @@
+name: CardAttachment
+attributes:
+  - name: file_id
+    type: string
+  - name: title
+    type: string
+  - name: file_info
+    struct-ref:
+      name: FileInfo
+    type: struct

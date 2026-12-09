@@ -1,15 +1,16 @@
 package user
 
 import (
-	"encoding/json"
-	"net/http"
-
+	"github.com/mario-imperato/r3ng-store/store/commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
-import "github.com/mario-imperato/r3ng-store/store/commons"
 
 // @tpm-schematics:start-region("top-file-section")
-import "github.com/rs/zerolog/log"
+import (
+	"encoding/json"
+
+	"github.com/rs/zerolog/log"
+)
 
 const (
 	EntityType    = "user"
@@ -20,16 +21,16 @@ const (
 // @tpm-schematics:end-region("top-file-section")
 
 type User struct {
-	OId            bson.ObjectID         `json:"_id,omitempty" bson:"_id,omitempty" yaml:"_id,omitempty"`
-	Nickname       string                `json:"nickname,omitempty" bson:"nickname,omitempty" yaml:"nickname,omitempty"`
-	Et             string                `json:"_et,omitempty" bson:"_et,omitempty" yaml:"_et,omitempty"`
-	Firstname      string                `json:"firstname,omitempty" bson:"firstname,omitempty" yaml:"firstname,omitempty"`
-	Lastname       string                `json:"lastname,omitempty" bson:"lastname,omitempty" yaml:"lastname,omitempty"`
-	Email          string                `json:"email,omitempty" bson:"email,omitempty" yaml:"email,omitempty"`
-	Password       string                `json:"password,omitempty" bson:"password,omitempty" yaml:"password,omitempty"`
-	Roles          []commons.UserRole    `json:"roles,omitempty" bson:"roles,omitempty" yaml:"roles,omitempty"`
-	SysInfo        commons.SysInfo       `json:"sys_info,omitempty" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
-	ProfilePicture commons.FileReference `json:"profile_picture,omitempty" bson:"profile_picture,omitempty" yaml:"profile_picture,omitempty"`
+	OId            bson.ObjectID      `json:"_id,omitempty" bson:"_id,omitempty" yaml:"_id,omitempty"`
+	Nickname       string             `json:"nickname,omitempty" bson:"nickname,omitempty" yaml:"nickname,omitempty"`
+	Et             string             `json:"_et,omitempty" bson:"_et,omitempty" yaml:"_et,omitempty"`
+	Firstname      string             `json:"firstname,omitempty" bson:"firstname,omitempty" yaml:"firstname,omitempty"`
+	Lastname       string             `json:"lastname,omitempty" bson:"lastname,omitempty" yaml:"lastname,omitempty"`
+	Email          string             `json:"email,omitempty" bson:"email,omitempty" yaml:"email,omitempty"`
+	Password       string             `json:"password,omitempty" bson:"password,omitempty" yaml:"password,omitempty"`
+	Roles          []commons.UserRole `json:"roles,omitempty" bson:"roles,omitempty" yaml:"roles,omitempty"`
+	SysInfo        commons.SysInfo    `json:"sys_info,omitempty" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
+	ProfilePicture commons.FileInfo   `json:"profile_picture,omitempty" bson:"profile_picture,omitempty" yaml:"profile_picture,omitempty"`
 
 	// @tpm-schematics:start-region("struct-section")
 	// @tpm-schematics:end-region("struct-section")
@@ -48,10 +49,6 @@ type FormResponseError struct {
 	Field string `json:"field,omitempty" bson:"field,omitempty" yaml:"field,omitempty"`
 	Error string `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
 }
-
-const (
-	FormResponseOK = http.StatusOK
-)
 
 type FormResponse struct {
 	Status      int                 `json:"status,omitempty" bson:"status,omitempty" yaml:"status,omitempty"`

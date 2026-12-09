@@ -26,12 +26,12 @@ const (
 // @tpm-schematics:end-region("top-file-section")
 
 type ObjectStoreEvent struct {
-	OId    bson.ObjectID              `json:"_id,omitempty" bson:"_id,omitempty" yaml:"_id,omitempty"`
-	Bid    string                     `json:"_bid,omitempty" bson:"_bid,omitempty" yaml:"_bid,omitempty"`
-	Et     string                     `json:"_et,omitempty" bson:"_et,omitempty" yaml:"_et,omitempty"`
-	Rip    bson.DateTime              `json:"_rip,omitempty" bson:"_rip,omitempty" yaml:"_rip,omitempty"`
-	Status commons.StatusCodeTextPair `json:"_status,omitempty" bson:"_status,omitempty" yaml:"_status,omitempty"`
-	Event  events.S3EventRecord       `json:"event,omitempty" bson:"event,omitempty" yaml:"event,omitempty"`
+	OId    bson.ObjectID        `json:"_id,omitempty" bson:"_id,omitempty" yaml:"_id,omitempty"`
+	Bid    string               `json:"_bid,omitempty" bson:"_bid,omitempty" yaml:"_bid,omitempty"`
+	Et     string               `json:"_et,omitempty" bson:"_et,omitempty" yaml:"_et,omitempty"`
+	Rip    bson.DateTime        `json:"_rip,omitempty" bson:"_rip,omitempty" yaml:"_rip,omitempty"`
+	Status commons.CodeTextPair `json:"_status,omitempty" bson:"_status,omitempty" yaml:"_status,omitempty"`
+	Event  events.S3EventRecord `json:"event,omitempty" bson:"event,omitempty" yaml:"event,omitempty"`
 
 	// @tpm-schematics:start-region("struct-section")
 	// @tpm-schematics:end-region("struct-section")

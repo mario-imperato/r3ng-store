@@ -1,0 +1,10 @@
+name: BucketKeyPair
+attributes:
+- name: bucket
+  type: string
+- name: key
+  type: string
+- name: c_type
+  type: string
+- name: a_type
+  type: string

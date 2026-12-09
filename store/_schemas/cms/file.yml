@@ -10,26 +10,20 @@ attributes:
       value: _id,omitempty
     - name: yaml
       value: _id,omitempty
-- name: fn
-  type: string
 - name: descr
   type: string
 - name: role
   type: string
-- name: ent_refs
-  type: array
-  item:
-    type: struct
-    struct-ref:
-      name: EntRefStruct
+- name: bid_ref
+  type: struct
+  struct-ref:
+    name: BidTextPair
 - name: metadata
   type: document
-- name: vrnts
-  type: array
-  item:
-    type: struct
-    struct-ref:
-      name: FileVariant
+- name: info
+  type: struct
+  struct-ref:
+    name: FileInfo
 - name: sys_info
   struct-ref:
     name: SysInfo

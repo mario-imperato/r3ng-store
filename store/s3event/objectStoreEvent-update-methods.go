@@ -292,7 +292,7 @@ func UpdateWith_rip(p bson.DateTime) UpdateOption {
 // @tpm-schematics:end-region("-rip-field-update-section")
 
 // Set_status No Remarks
-func (ud *UpdateDocument) Set_status(p *commons.StatusCodeTextPair) *UpdateDocument {
+func (ud *UpdateDocument) Set_status(p *commons.CodeTextPair) *UpdateDocument {
 	mName := fmt.Sprintf(StatusFieldName)
 	ud.Set().Add(func() bson.E {
 		return bson.E{Key: mName, Value: p}
@@ -310,7 +310,7 @@ func (ud *UpdateDocument) Unset_status() *UpdateDocument {
 }
 
 // setOrUnset_status No Remarks - here2
-func (ud *UpdateDocument) setOrUnset_status(p *commons.StatusCodeTextPair, um UnsetMode) {
+func (ud *UpdateDocument) setOrUnset_status(p *commons.CodeTextPair, um UnsetMode) {
 	if p != nil && !p.IsZero() {
 		ud.Set_status(p)
 	} else {
@@ -324,7 +324,7 @@ func (ud *UpdateDocument) setOrUnset_status(p *commons.StatusCodeTextPair, um Un
 	}
 }
 
-func UpdateWith_status(p *commons.StatusCodeTextPair) UpdateOption {
+func UpdateWith_status(p *commons.CodeTextPair) UpdateOption {
 	return func(ud *UpdateDocument) {
 		if p != nil && !p.IsZero() {
 			ud.Set_status(p)

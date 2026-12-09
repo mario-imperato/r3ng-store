@@ -1,12 +1,14 @@
-module: github.com/GPA-Gruppo-Progetti-Avanzati-SRL/opem-store
-package: github.com/GPA-Gruppo-Progetti-Avanzati-SRL/opem-store/store/commons
+module: github.com/mario-imperato/r3ng-store
+package: github.com/mario-imperato/r3ng-store/store/commons
 entities:
 - file-name: ./sys-info.yml
 - file-name: ./user-role.yml
-- file-name: ./file-variant.yml
-- file-name: ./file-reference.yml
-- file-name: ./status.yml
-
+- file-name: ./file-info.yml
+- file-name: ./code-text-pair.yml
+- file-name: ./bid-text-pair.yml
+- file-name: ./app.yml
+- file-name: ./bid-text-pair.yml
+- file-name: ./bucket-key-pair.yml
 
 # @tpm-schematics:start-region("bottom-file-section")
 # @tpm-schematics:end-region("bottom-file-section")

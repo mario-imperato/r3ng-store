@@ -12,7 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
-func UpdateStatus(coll *mongo.Collection, bid string, status commons.StatusCodeTextPair, movedToBucket string) error {
+func UpdateStatus(coll *mongo.Collection, bid string, status commons.CodeTextPair, movedToBucket string) error {
 	const semLogContext = "object-store-event::update-status"
 
 	f := Filter{}

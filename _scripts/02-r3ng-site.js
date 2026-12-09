@@ -13,11 +13,18 @@ db[collectionName].insertOne(
         "apps": [
             {
                 "id": "app-home"
+                ,"obj_type": "app-www"
+                ,"name": "r3ng-fe-yc-home"
+                ,"description": "Applicazione Home"
+                ,"version": "latest"
+            },
+            {
+                "id": "app-home"
                 ,"obj_type": "app-admin"
                 ,"name": "r3ng-fe-admin-home"
                 ,"description": "Applicazione Home"
                 ,"version": "latest"
-            }
+            },
         ],
         "sys_info": {
             "created_at": new Date(),
