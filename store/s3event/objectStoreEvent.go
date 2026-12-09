@@ -55,7 +55,7 @@ func NewObjectStoreEvent(bucket, objectKey string, size int64) ObjectStoreEvent 
 	evt := ObjectStoreEvent{
 		Bid: util.NewUUID(),
 		Et:  EntityType,
-		Status: commons.StatusCodeTextPair{
+		Status: commons.CodeTextPair{
 			Code: StatusReady,
 		},
 		Event: events.S3EventRecord{
