@@ -1,4 +1,4 @@
-name: CardValidity
+name: Validity
 attributes:
   - name: mode
     type: string

@@ -5,8 +5,9 @@ package commons
 
 type FileRef struct {
 	Caption     string `json:"caption,omitempty" bson:"caption,omitempty" yaml:"caption,omitempty"`
+	Info        string `json:"info,omitempty" bson:"info,omitempty" yaml:"info,omitempty"`
 	Ct          string `json:"ct,omitempty" bson:"ct,omitempty" yaml:"ct,omitempty"`
-	PrimaryUrl  string `json:"primary_url,omitempty" bson:"primary_url,omitempty" yaml:"primary_url,omitempty"`
+	Url         string `json:"url,omitempty" bson:"url,omitempty" yaml:"url,omitempty"`
 	Role        string `json:"role,omitempty" bson:"role,omitempty" yaml:"role,omitempty"`
 	FileSetId   string `json:"file_set_id,omitempty" bson:"file_set_id,omitempty" yaml:"file_set_id,omitempty"`
 	NumVariants int32  `json:"num_variants,omitempty" bson:"num_variants,omitempty" yaml:"num_variants,omitempty"`
@@ -16,7 +17,7 @@ type FileRef struct {
 }
 
 func (s FileRef) IsZero() bool {
-	return s.Caption == "" && s.Ct == "" && s.PrimaryUrl == "" && s.Role == "" && s.FileSetId == "" && s.NumVariants == 0
+	return s.Caption == "" && s.Info == "" && s.Ct == "" && s.Url == "" && s.Role == "" && s.FileSetId == "" && s.NumVariants == 0
 }
 
 // @tpm-schematics:start-region("bottom-file-section")

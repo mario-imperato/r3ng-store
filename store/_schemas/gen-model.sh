@@ -8,10 +8,14 @@ tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BucketKeyPa
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name CodeTextPair --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileInfo --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileRef --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Href --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name UserRole --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name SysInfo --out-dir ../.. --with-format
 
 # api-cms
+tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Card --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Content --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Validity --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name FileSet --out-dir ../.. --with-format
 
 # api-core

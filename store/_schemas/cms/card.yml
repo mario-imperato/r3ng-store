@@ -34,24 +34,45 @@ attributes:
 - name: validity
   type: struct
   struct-ref:
-    name: CardValidity
+    name: Validity
 - name: link
   type: struct
   struct-ref:
-    name: CardLink
-- name: text_content
+    name: Href
+- name: content
   type: array
   item:
     type: struct
     struct-ref:
-      name: CardTextContent
+      name: Content
 - name: attachments
   type: array
   item:
     type: struct
     struct-ref:
-      name: CardAttachment
-
+      name: FileRef
+- name: pictures
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: FileRef
+- name: gallery
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: FileRef
+- name: see_also
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: Href
+- name: yt_videos
+  type: array
+  item:
+    type: string
 - name: sys_info
   struct-ref:
     name: SysInfo

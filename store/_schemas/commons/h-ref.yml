@@ -1,5 +1,7 @@
-name: CardLink
+name: Href
 attributes:
+  - name: caption
+    type: string
   - name: mode
     type: string
   - name: page_bid

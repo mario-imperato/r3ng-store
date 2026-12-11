@@ -6,6 +6,8 @@ attributes:
   type: int
 - name: ht
   type: int
+- name: kb_size
+  type: int
 - name: bucket_key
   type: struct
   struct-ref:

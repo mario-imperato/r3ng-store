@@ -1,8 +1,10 @@
-name: CardTextContent
+name: Content
 attributes:
   - name: lang
     type: string
   - name: title
+    type: string
+  - name: sub_title
     type: string
   - name: excerpt
     type: string

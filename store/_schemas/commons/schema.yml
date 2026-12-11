@@ -1,15 +1,15 @@
 module: github.com/mario-imperato/r3ng-store
 package: github.com/mario-imperato/r3ng-store/store/commons
 entities:
-- file-name: ./sys-info.yml
-- file-name: ./user-role.yml
-- file-name: ./file-info.yml
-- file-name: ./file-ref.yml
-- file-name: ./code-text-pair.yml
-- file-name: ./bid-text-pair.yml
 - file-name: ./app.yml
 - file-name: ./bid-text-pair.yml
 - file-name: ./bucket-key-pair.yml
+- file-name: ./code-text-pair.yml
+- file-name: ./file-info.yml
+- file-name: ./file-ref.yml
+- file-name: ./h-ref.yml
+- file-name: ./sys-info.yml
+- file-name: ./user-role.yml
 
 # @tpm-schematics:start-region("bottom-file-section")
 # @tpm-schematics:end-region("bottom-file-section")
