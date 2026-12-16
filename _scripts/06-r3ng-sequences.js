@@ -2,11 +2,11 @@ print(new Date() + " #################### - 06-r3ng-sequences.js")
 
 db["r3ng_system"].insertOne(
           {
-              "domain": "card",
-              "_bid": "seq-pgm",
-              "site": "auth",
+              "domain": "cvf",
+              "_bid": "card",
+              "site": "star",
               "_et": "sequence",
-              "format": "%08d",
+              "format": "CRD%012d",
               "value": 1
           }
 )

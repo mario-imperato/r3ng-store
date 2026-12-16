@@ -11,16 +11,14 @@ const (
 	OIdFieldName                = "_id"
 	BidFieldName                = "_bid"
 	EtFieldName                 = "_et"
+	DomainFieldName             = "domain"
+	SiteFieldName               = "site"
 	SysTitleFieldName           = "sys_title"
 	TagFieldName                = "tag"
 	ProfileFieldName            = "profile"
 	RefDateFieldName            = "ref_date"
 	GroupsFieldName             = "groups"
 	Groups_IFieldName           = "groups.%d"
-	ValidityFieldName           = "validity"
-	Validity_ModeFieldName      = "validity.mode"
-	Validity_FromFieldName      = "validity.from"
-	Validity_ToFieldName        = "validity.to"
 	LinkFieldName               = "link"
 	Link_CaptionFieldName       = "link.caption"
 	SeeAlso_I_CaptionFieldName  = "see_also.%d.caption"
@@ -47,6 +45,8 @@ const (
 	SysInfo_StatusFieldName     = "sys_info.status"
 	SysInfo_CreatedAtFieldName  = "sys_info.created_at"
 	SysInfo_ModifiedAtFieldName = "sys_info.modified_at"
+	SysInfo_ValidFromFieldName  = "sys_info.valid_from"
+	SysInfo_ValidToFieldName    = "sys_info.valid_to"
 )
 
 // @tpm-schematics:start-region("bottom-file-section")

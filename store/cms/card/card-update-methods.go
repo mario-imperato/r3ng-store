@@ -33,12 +33,13 @@ type UnsetOptions struct {
 	OId         UnsetMode
 	Bid         UnsetMode
 	Et          UnsetMode
+	Domain      UnsetMode
+	Site        UnsetMode
 	SysTitle    UnsetMode
 	Tag         UnsetMode
 	Profile     UnsetMode
 	RefDate     UnsetMode
 	Groups      UnsetMode
-	Validity    UnsetMode
 	Link        UnsetMode
 	Content     UnsetMode
 	Attachments UnsetMode
@@ -77,6 +78,16 @@ func WithEtUnsetMode(m UnsetMode) UnsetOption {
 		uopt.Et = m
 	}
 }
+func WithDomainUnsetMode(m UnsetMode) UnsetOption {
+	return func(uopt *UnsetOptions) {
+		uopt.Domain = m
+	}
+}
+func WithSiteUnsetMode(m UnsetMode) UnsetOption {
+	return func(uopt *UnsetOptions) {
+		uopt.Site = m
+	}
+}
 func WithSysTitleUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.SysTitle = m
@@ -100,11 +111,6 @@ func WithRefDateUnsetMode(m UnsetMode) UnsetOption {
 func WithGroupsUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.Groups = m
-	}
-}
-func WithValidityUnsetMode(m UnsetMode) UnsetOption {
-	return func(uopt *UnsetOptions) {
-		uopt.Validity = m
 	}
 }
 func WithLinkUnsetMode(m UnsetMode) UnsetOption {
@@ -175,12 +181,13 @@ func GetUpdateDocument(obj *Card, opts ...UnsetOption) UpdateDocument {
 	ud := UpdateDocument{}
 	ud.setOrUnset_bid(obj.Bid, uo.ResolveUnsetMode(uo.Bid))
 	ud.setOrUnset_et(obj.Et, uo.ResolveUnsetMode(uo.Et))
+	ud.setOrUnsetDomain(obj.Domain, uo.ResolveUnsetMode(uo.Domain))
+	ud.setOrUnsetSite(obj.Site, uo.ResolveUnsetMode(uo.Site))
 	ud.setOrUnsetSys_title(obj.SysTitle, uo.ResolveUnsetMode(uo.SysTitle))
 	ud.setOrUnsetTag(obj.Tag, uo.ResolveUnsetMode(uo.Tag))
 	ud.setOrUnsetProfile(obj.Profile, uo.ResolveUnsetMode(uo.Profile))
 	ud.setOrUnsetRef_date(obj.RefDate, uo.ResolveUnsetMode(uo.RefDate))
 	ud.setOrUnsetGroups(obj.Groups, uo.ResolveUnsetMode(uo.Groups))
-	ud.setOrUnsetValidity(&obj.Validity, uo.ResolveUnsetMode(uo.Validity))
 	ud.setOrUnsetLink(&obj.Link, uo.ResolveUnsetMode(uo.Link))
 	ud.setOrUnsetContent(obj.Content, uo.ResolveUnsetMode(uo.Content))
 	ud.setOrUnsetAttachments(obj.Attachments, uo.ResolveUnsetMode(uo.Attachments))
@@ -320,6 +327,98 @@ func UpdateWith_et(p string) UpdateOption {
 
 // @tpm-schematics:start-region("-et-field-update-section")
 // @tpm-schematics:end-region("-et-field-update-section")
+
+// SetDomain No Remarks
+func (ud *UpdateDocument) SetDomain(p string) *UpdateDocument {
+	mName := fmt.Sprintf(DomainFieldName)
+	ud.Set().Add(func() bson.E {
+		return bson.E{Key: mName, Value: p}
+	})
+	return ud
+}
+
+// UnsetDomain No Remarks
+func (ud *UpdateDocument) UnsetDomain() *UpdateDocument {
+	mName := fmt.Sprintf(DomainFieldName)
+	ud.Unset().Add(func() bson.E {
+		return bson.E{Key: mName, Value: ""}
+	})
+	return ud
+}
+
+// setOrUnsetDomain No Remarks
+func (ud *UpdateDocument) setOrUnsetDomain(p string, um UnsetMode) {
+	if p != "" {
+		ud.SetDomain(p)
+	} else {
+		switch um {
+		case KeepCurrent:
+		case UnsetData:
+			ud.UnsetDomain()
+		case SetData2Default:
+			ud.UnsetDomain()
+		}
+	}
+}
+
+func UpdateWithDomain(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			ud.SetDomain(p)
+		} else {
+			ud.UnsetDomain()
+		}
+	}
+}
+
+// @tpm-schematics:start-region("domain-field-update-section")
+// @tpm-schematics:end-region("domain-field-update-section")
+
+// SetSite No Remarks
+func (ud *UpdateDocument) SetSite(p string) *UpdateDocument {
+	mName := fmt.Sprintf(SiteFieldName)
+	ud.Set().Add(func() bson.E {
+		return bson.E{Key: mName, Value: p}
+	})
+	return ud
+}
+
+// UnsetSite No Remarks
+func (ud *UpdateDocument) UnsetSite() *UpdateDocument {
+	mName := fmt.Sprintf(SiteFieldName)
+	ud.Unset().Add(func() bson.E {
+		return bson.E{Key: mName, Value: ""}
+	})
+	return ud
+}
+
+// setOrUnsetSite No Remarks
+func (ud *UpdateDocument) setOrUnsetSite(p string, um UnsetMode) {
+	if p != "" {
+		ud.SetSite(p)
+	} else {
+		switch um {
+		case KeepCurrent:
+		case UnsetData:
+			ud.UnsetSite()
+		case SetData2Default:
+			ud.UnsetSite()
+		}
+	}
+}
+
+func UpdateWithSite(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			ud.SetSite(p)
+		} else {
+			ud.UnsetSite()
+		}
+	}
+}
+
+// @tpm-schematics:start-region("site-field-update-section")
+// @tpm-schematics:end-region("site-field-update-section")
 
 // SetSys_title No Remarks
 func (ud *UpdateDocument) SetSys_title(p string) *UpdateDocument {
@@ -550,52 +649,6 @@ func UpdateWithGroups(p []string) UpdateOption {
 
 // @tpm-schematics:start-region("groups-field-update-section")
 // @tpm-schematics:end-region("groups-field-update-section")
-
-// SetValidity No Remarks
-func (ud *UpdateDocument) SetValidity(p *Validity) *UpdateDocument {
-	mName := fmt.Sprintf(ValidityFieldName)
-	ud.Set().Add(func() bson.E {
-		return bson.E{Key: mName, Value: p}
-	})
-	return ud
-}
-
-// UnsetValidity No Remarks
-func (ud *UpdateDocument) UnsetValidity() *UpdateDocument {
-	mName := fmt.Sprintf(ValidityFieldName)
-	ud.Unset().Add(func() bson.E {
-		return bson.E{Key: mName, Value: ""}
-	})
-	return ud
-}
-
-// setOrUnsetValidity No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetValidity(p *Validity, um UnsetMode) {
-	if p != nil && !p.IsZero() {
-		ud.SetValidity(p)
-	} else {
-		switch um {
-		case KeepCurrent:
-		case UnsetData:
-			ud.UnsetValidity()
-		case SetData2Default:
-			ud.UnsetValidity()
-		}
-	}
-}
-
-func UpdateWithValidity(p *Validity) UpdateOption {
-	return func(ud *UpdateDocument) {
-		if p != nil && !p.IsZero() {
-			ud.SetValidity(p)
-		} else {
-			ud.UnsetValidity()
-		}
-	}
-}
-
-// @tpm-schematics:start-region("validity-field-update-section")
-// @tpm-schematics:end-region("validity-field-update-section")
 
 // SetLink No Remarks
 func (ud *UpdateDocument) SetLink(p *commons.Href) *UpdateDocument {
@@ -963,6 +1016,49 @@ func UpdateWithSys_info(p *commons.SysInfo) UpdateOption {
 }
 
 // @tpm-schematics:start-region("sys-info-field-update-section")
+
+func UpdateWithSysinfoStatus(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			mName := fmt.Sprintf(SysInfo_StatusFieldName)
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		}
+	}
+}
+
+func UpdateWithModifiedAtNow() UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(SysInfo_ModifiedAtFieldName)
+		ud.Set().Add(func() bson.E {
+			return bson.E{Key: mName, Value: bson.NewDateTimeFromTime(time.Now())}
+		})
+	}
+}
+
+func UpdateWithSysinfoValidFrom(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			mName := fmt.Sprintf(SysInfo_ValidFromFieldName)
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		}
+	}
+}
+
+func UpdateWithSysinfoValidTo(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != "" {
+			mName := fmt.Sprintf(SysInfo_ValidToFieldName)
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		}
+	}
+}
+
 // @tpm-schematics:end-region("sys-info-field-update-section")
 
 // @tpm-schematics:start-region("bottom-file-section")

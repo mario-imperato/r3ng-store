@@ -16,6 +16,12 @@ attributes:
 - name: _et
   type: string
   options: with-filter
+- name: domain
+  type: string
+  options: with-filter
+- name: site
+  type: string
+  options: with-filter
 - name: sys_title
   type: string
   options: with-filter
@@ -31,10 +37,6 @@ attributes:
   type: array
   item:
     type: string
-- name: validity
-  type: struct
-  struct-ref:
-    name: Validity
 - name: link
   type: struct
   struct-ref:

@@ -108,6 +108,7 @@ func (rm RangeMap) NextVal(n string) (string, error) {
 
 type NextValOptions struct {
 	SeqId           string
+	SeqFormat       string
 	Increment       int32
 	CreateIfMissing bool
 }
@@ -117,6 +118,12 @@ type NextValOption func(*NextValOptions)
 func WithSeqId(s string) NextValOption {
 	return func(opts *NextValOptions) {
 		opts.SeqId = s
+	}
+}
+
+func WithSeqFormat(s string) NextValOption {
+	return func(opts *NextValOptions) {
+		opts.SeqFormat = s
 	}
 }
 

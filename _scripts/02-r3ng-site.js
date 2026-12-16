@@ -25,6 +25,13 @@ db[collectionName].insertOne(
                 ,"description": "Applicazione Home"
                 ,"version": "latest"
             },
+            {
+                "id": "app-cms"
+                ,"obj_type": "app-admin"
+                ,"name": "r3ng-fe-admin-cms"
+                ,"description": "Applicazione CMS"
+                ,"version": "latest"
+            },
         ],
         "sys_info": {
             "created_at": new Date(),

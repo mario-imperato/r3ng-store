@@ -7,6 +7,7 @@ import (
 
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common/util"
 	"github.com/rs/zerolog/log"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
@@ -16,7 +17,7 @@ import (
 
 // FindByPk ...
 // @tpm-schematics:start-region("find-by-pk-signature-section")
-func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*FileSet, bool, error) {
+func FindByPk(collection *mongo.Collection, oid bson.ObjectID, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*FileSet, bool, error) {
 	// @tpm-schematics:end-region("find-by-pk-signature-section")
 	const semLogContext = "file-set::find-by-pk"
 	// @tpm-schematics:start-region("log-event-section")
@@ -31,8 +32,7 @@ func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, find
 
 	f := Filter{}
 	// @tpm-schematics:start-region("filter-section")
-	// customize the filtering
-	// f.Or().And...
+	f.Or().AndOIdEqTo(oid)
 	// @tpm-schematics:end-region("filter-section")
 	fd := f.Build()
 	evtTraceLog = evtTraceLog.Str("filter", util.MustToExtendedJsonString(fd, false, false))

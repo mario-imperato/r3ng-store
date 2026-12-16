@@ -15,7 +15,6 @@ tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name SysInfo --o
 # api-cms
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Card --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Content --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Validity --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name FileSet --out-dir ../.. --with-format
 
 # api-core

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/mario-imperato/r3ng-store/store/commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
@@ -23,7 +24,7 @@ func (ca *Criteria) AndTextSearch(ssearch string) *Criteria {
 
 	c := func() bson.E {
 		const TextOperator = "$text"
-		return bson.E{Key: TextOperator, Value: bson.E{Key: "$search", Value: ssearch}}
+		return bson.E{Key: TextOperator, Value: bson.D{{Key: "$search", Value: ssearch}}}
 	}
 	*ca = append(*ca, c)
 	return ca
@@ -142,6 +143,88 @@ func (ca *Criteria) AndEtIn(p []string) *Criteria {
 
 // @tpm-schematics:start-region("-et-field-filter-section")
 // @tpm-schematics:end-region("-et-field-filter-section")
+
+/*
+ * filter-string template: domain
+ */
+
+// AndDomainEqTo No Remarks
+func (ca *Criteria) AndDomainEqTo(p string) *Criteria {
+
+	if p == "" {
+		return ca
+	}
+
+	mName := fmt.Sprintf(DomainFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: p} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+// AndDomainIsNullOrUnset No Remarks
+func (ca *Criteria) AndDomainIsNullOrUnset() *Criteria {
+
+	mName := fmt.Sprintf(DomainFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: nil} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+func (ca *Criteria) AndDomainIn(p []string) *Criteria {
+
+	if len(p) == 0 {
+		return ca
+	}
+
+	mName := fmt.Sprintf(DomainFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: bson.D{{"$in", p}}} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+// @tpm-schematics:start-region("domain-field-filter-section")
+// @tpm-schematics:end-region("domain-field-filter-section")
+
+/*
+ * filter-string template: site
+ */
+
+// AndSiteEqTo No Remarks
+func (ca *Criteria) AndSiteEqTo(p string) *Criteria {
+
+	if p == "" {
+		return ca
+	}
+
+	mName := fmt.Sprintf(SiteFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: p} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+// AndSiteIsNullOrUnset No Remarks
+func (ca *Criteria) AndSiteIsNullOrUnset() *Criteria {
+
+	mName := fmt.Sprintf(SiteFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: nil} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+func (ca *Criteria) AndSiteIn(p []string) *Criteria {
+
+	if len(p) == 0 {
+		return ca
+	}
+
+	mName := fmt.Sprintf(SiteFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: bson.D{{"$in", p}}} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+// @tpm-schematics:start-region("site-field-filter-section")
+// @tpm-schematics:end-region("site-field-filter-section")
 
 /*
  * filter-string template: sys_title
@@ -267,4 +350,24 @@ func (ca *Criteria) AndRefDateIn(p []string) *Criteria {
 // @tpm-schematics:end-region("ref-date-field-filter-section")
 
 // @tpm-schematics:start-region("bottom-file-section")
+
+// AndEnabled filters for documents that are currently enabled: either sys_info.status is
+// "enabled", or sys_info.status is "range-enabled" and the current date (yyyy-mm-dd) is in
+// the [valid_from, valid_to) interval.
+//
+// It emits a top-level "$or" key, so don't call it twice on the same Criteria, and don't pair
+// it with another method that also emits a top-level "$or": the duplicate keys would clobber
+// each other. To OR it with other conditions, put them on separate Filter.Or() criteria.
+func (ca *Criteria) AndEnabled(enabled bool) *Criteria {
+	if !enabled {
+		return ca
+	}
+
+	c := func() bson.E {
+		return commons.AndSysInfoEnabled(SysInfoFieldName)
+	}
+	*ca = append(*ca, c)
+	return ca
+}
+
 // @tpm-schematics:end-region("bottom-file-section")

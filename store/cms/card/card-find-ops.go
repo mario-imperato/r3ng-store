@@ -16,9 +16,9 @@ import (
 
 // FindByPk ...
 // @tpm-schematics:start-region("find-by-pk-signature-section")
-func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*Card, bool, error) {
+func FindByPk(collection *mongo.Collection, domain, site, bid string, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*Card, bool, error) {
 	// @tpm-schematics:end-region("find-by-pk-signature-section")
-	const semLogContext = "card::find-by-pk"
+	const semLogContext = semLogPackageContext + "find-by-pk"
 	// @tpm-schematics:start-region("log-event-section")
 	evtTraceLog := log.Trace()
 	evtErrLog := log.Error()
@@ -32,7 +32,7 @@ func FindByPk(collection *mongo.Collection /* pk params, */, mustFind bool, find
 	f := Filter{}
 	// @tpm-schematics:start-region("filter-section")
 	// customize the filtering
-	// f.Or().And...
+	f.Or().AndEtEqTo(EntityType).AndDomainEqTo(domain).AndSiteEqTo(site).AndBidEqTo(bid)
 	// @tpm-schematics:end-region("filter-section")
 	fd := f.Build()
 	evtTraceLog = evtTraceLog.Str("filter", util.MustToExtendedJsonString(fd, false, false))

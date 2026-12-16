@@ -1,8 +1,0 @@
-name: Validity
-attributes:
-  - name: mode
-    type: string
-  - name: from
-    type: string
-  - name: to
-    type: string

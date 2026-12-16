@@ -2,8 +2,9 @@ package card
 
 import (
 	"fmt"
-	"go.mongodb.org/mongo-driver/v2/bson"
 	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // @tpm-schematics:start-region("top-file-section")
@@ -17,6 +18,9 @@ type QueryOptions struct {
 	SearchTerm    string `form:"ssearch" query:"ssearch" json:"ssearch,omitempty" bson:"ssearch,omitempty" yaml:"ssearch,omitempty"`
 	WithCount     bool   `form:"withCount" query:"withCount" json:"withCount,omitempty" bson:"withCount,omitempty" yaml:"withCount,omitempty"`
 	// @tpm-schematics:start-region("query-options-struct-section")
+	Profile string `form:"profile" query:"profile" json:"profile,omitempty" bson:"profile,omitempty" yaml:"profile,omitempty"`
+	Enabled bool   `form:"enabled" query:"enabled" json:"enabled,omitempty" bson:"enabled,omitempty" yaml:"enabled,omitempty"`
+	Mode    string `form:"mode" query:"mode" json:"mode,omitempty" bson:"mode,omitempty" yaml:"mode,omitempty"`
 	// @tpm-schematics:end-region("query-options-struct-section")
 }
 

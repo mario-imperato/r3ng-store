@@ -12,6 +12,7 @@ mongosh $mongoServer --file 04-r3ng-system-kv.js
 mongosh $mongoServer --file 05-r3ng-session.js
 
 mongosh $mongoServer --file 06-r3ng-sequences.js
+mongosh $mongoServer --file 07-r3ng-card.js
 mongosh $mongoServer --file 99-r3ng-create-indexes.js
 
 

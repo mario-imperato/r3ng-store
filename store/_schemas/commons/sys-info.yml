@@ -6,3 +6,7 @@ attributes:
   type: date
 - name: modified_at
   type: date
+- name: valid_from
+  type: string
+- name: valid_to
+  type: string

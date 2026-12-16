@@ -6,6 +6,10 @@ attributes:
   type: string
 - name: ct
   type: string
+- name: wd
+  type: int
+- name: ht
+  type: int
 - name: url
   type: string
 - name: role
