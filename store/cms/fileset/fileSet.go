@@ -1,6 +1,10 @@
 package fileset
 
-import "go.mongodb.org/mongo-driver/v2/bson"
+import (
+	"errors"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+)
 import "github.com/mario-imperato/r3ng-store/store/commons"
 
 // @tpm-schematics:start-region("top-file-section")
@@ -48,4 +52,25 @@ type FormResponse struct {
 }
 
 // @tpm-schematics:start-region("bottom-file-section")
+
+func (s FileSet) PrimaryVariant() (commons.FileRef, error) {
+
+	if len(s.Variants) == 0 {
+		return commons.FileRef{}, errors.New("no variants found")
+	}
+
+	return commons.FileRef{
+		Caption:     s.Caption,
+		Info:        "",
+		Ct:          s.Variants[0].Ct,
+		Wd:          s.Variants[0].Wd,
+		Ht:          s.Variants[0].Ht,
+		Url:         s.Variants[0].Url,
+		Role:        s.Variants[0].Role,
+		FileSetId:   s.Variants[0].FileSetId,
+		NumVariants: int32(len(s.Variants)),
+	}, nil
+
+}
+
 // @tpm-schematics:end-region("bottom-file-section")
