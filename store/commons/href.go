@@ -1,6 +1,12 @@
 package commons
 
 // @tpm-schematics:start-region("top-file-section")
+const (
+	ModeExternal = "external"
+	ModeInternal = "internal"
+	ModeNone     = "none"
+)
+
 // @tpm-schematics:end-region("top-file-section")
 
 type Href struct {

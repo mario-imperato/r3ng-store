@@ -60,3 +60,46 @@ db[collectionName].insertOne(
         }
     });
 
+db[collectionName].insertOne(
+    {
+        "scope": "root/cvf",
+        "_bid": "card-tag",
+        "_et": "kv",
+        "category": "sys-general",
+        "description": "Lista Tag Schede CMS",
+        "inherit": false
+        ,"properties": [
+            { "key": "Avviso", "value": "Avviso,#f5a623,#1a1a1a", "order": 0, "kind": "string" },
+            { "key": "Circolo", "value": "Circolo,#556270,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Comunicato", "value": "Comunicato,#6a4c93,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Notizie", "value": "Notizie,#c7691f,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Regata", "value": "Regata,#1f5fae,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Servizi", "value": "Servizi,#5b6b7a,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Stampa", "value": "Stampa,#a23b72,#ffffff", "order": 0, "kind": "string" },
+            { "key": "Veleggiata", "value": "Veleggiata,#0f8a7d,#ffffff", "order": 0, "kind": "string" },
+        ],
+        "sys_info": {
+            "created_at": new Date(),
+            "status": "active",
+            "modified_at": new Date()
+        }
+    });
+
+db[collectionName].insertOne(
+    {
+        "scope": "root/cvf",
+        "_bid": "card-group",
+        "_et": "kv",
+        "category": "sys-general",
+        "description": "Lista Gruppi Card",
+        "inherit": false
+        ,"properties": [
+            { "key": "home-activity", "value": "Home Page Attivita'", "order": 0, "kind": "string" },
+            { "key": "home-articles", "value": "Home page articoli", "order": 0, "kind": "string" },
+        ],
+        "sys_info": {
+            "created_at": new Date(),
+            "status": "active",
+            "modified_at": new Date()
+        }
+    });

@@ -18,7 +18,7 @@ import (
 // @tpm-schematics:start-region("find-by-pk-signature-section")
 func FindByPk(collection *mongo.Collection, domain, site, bid string, mustFind bool, findOptions *options.FindOneOptionsBuilder) (*Card, bool, error) {
 	// @tpm-schematics:end-region("find-by-pk-signature-section")
-	const semLogContext = semLogPackageContext + "find-by-pk"
+	const semLogContext = "card::find-by-pk"
 	// @tpm-schematics:start-region("log-event-section")
 	evtTraceLog := log.Trace()
 	evtErrLog := log.Error()

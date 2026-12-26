@@ -17,6 +17,7 @@ const (
 	TagFieldName                = "tag"
 	ProfileFieldName            = "profile"
 	RefDateFieldName            = "ref_date"
+	WithLinkCardFieldName       = "with_link_card"
 	GroupsFieldName             = "groups"
 	Groups_IFieldName           = "groups.%d"
 	LinkFieldName               = "link"

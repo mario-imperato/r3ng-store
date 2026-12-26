@@ -21,6 +21,7 @@ type QueryOptions struct {
 	Profile string `form:"profile" query:"profile" json:"profile,omitempty" bson:"profile,omitempty" yaml:"profile,omitempty"`
 	Enabled bool   `form:"enabled" query:"enabled" json:"enabled,omitempty" bson:"enabled,omitempty" yaml:"enabled,omitempty"`
 	Mode    string `form:"mode" query:"mode" json:"mode,omitempty" bson:"mode,omitempty" yaml:"mode,omitempty"`
+	Group   string `form:"group" query:"group" json:"group,omitempty" bson:"group,omitempty" yaml:"group,omitempty"`
 	// @tpm-schematics:end-region("query-options-struct-section")
 }
 

@@ -79,10 +79,11 @@ func (refs FileRefs) FileSetIdByRole(role string) string {
 	return ""
 }
 
-func (refs FileRefs) RemoveFileRefsByFilesetId(id string) FileRefs {
+func (refs FileRefs) RemoveFileRefsByFilesetId(id string) (int, FileRefs) {
 	const semLogContext = "commons-file-refs::remove-fileset-id-from-list"
 
 	var ids FileRefs
+	var deletions int
 	for _, ref := range refs {
 		if ref.FileSetId == "" {
 			err := errors.New("reference missing file-set-id")
@@ -92,17 +93,19 @@ func (refs FileRefs) RemoveFileRefsByFilesetId(id string) FileRefs {
 
 		if ref.FileSetId != id {
 			ids = append(ids, ref)
+		} else {
+			deletions++
 		}
 	}
 
-	return ids
+	return deletions, ids
 }
 
 func (refs FileRefs) AddVariantsForRoleFromFileset(role string, sourceFileSetId string, variants []FileInfo) (string, FileRefs) {
 	r2 := refs
 	fileSetId := refs.FileSetIdByRole(role)
 	if fileSetId != "" {
-		r2 = r2.RemoveFileRefsByFilesetId(fileSetId)
+		_, r2 = r2.RemoveFileRefsByFilesetId(fileSetId)
 	}
 
 	r2 = r2.AddVariantsFromFileset(sourceFileSetId, variants)

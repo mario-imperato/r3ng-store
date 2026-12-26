@@ -33,10 +33,14 @@ attributes:
 - name: ref_date
   type: string
   options: with-filter
+- name: with_link_card
+  type: bool
+  options: with-filter
 - name: groups
   type: array
   item:
     type: string
+  options: with-filter
 - name: link
   type: struct
   struct-ref:

@@ -2,9 +2,8 @@ package card
 
 import (
 	"fmt"
-	"time"
-
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"time"
 
 	"github.com/mario-imperato/r3ng-store/store/commons"
 )
@@ -29,25 +28,26 @@ const (
 type UnsetOption func(uopt *UnsetOptions)
 
 type UnsetOptions struct {
-	DefaultMode UnsetMode
-	OId         UnsetMode
-	Bid         UnsetMode
-	Et          UnsetMode
-	Domain      UnsetMode
-	Site        UnsetMode
-	SysTitle    UnsetMode
-	Tag         UnsetMode
-	Profile     UnsetMode
-	RefDate     UnsetMode
-	Groups      UnsetMode
-	Link        UnsetMode
-	Content     UnsetMode
-	Attachments UnsetMode
-	Pictures    UnsetMode
-	Gallery     UnsetMode
-	SeeAlso     UnsetMode
-	YtVideos    UnsetMode
-	SysInfo     UnsetMode
+	DefaultMode  UnsetMode
+	OId          UnsetMode
+	Bid          UnsetMode
+	Et           UnsetMode
+	Domain       UnsetMode
+	Site         UnsetMode
+	SysTitle     UnsetMode
+	Tag          UnsetMode
+	Profile      UnsetMode
+	RefDate      UnsetMode
+	WithLinkCard UnsetMode
+	Groups       UnsetMode
+	Link         UnsetMode
+	Content      UnsetMode
+	Attachments  UnsetMode
+	Pictures     UnsetMode
+	Gallery      UnsetMode
+	SeeAlso      UnsetMode
+	YtVideos     UnsetMode
+	SysInfo      UnsetMode
 }
 
 func (uo *UnsetOptions) ResolveUnsetMode(um UnsetMode) UnsetMode {
@@ -106,6 +106,11 @@ func WithProfileUnsetMode(m UnsetMode) UnsetOption {
 func WithRefDateUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.RefDate = m
+	}
+}
+func WithWithLinkCardUnsetMode(m UnsetMode) UnsetOption {
+	return func(uopt *UnsetOptions) {
+		uopt.WithLinkCard = m
 	}
 }
 func WithGroupsUnsetMode(m UnsetMode) UnsetOption {
@@ -187,6 +192,7 @@ func GetUpdateDocument(obj *Card, opts ...UnsetOption) UpdateDocument {
 	ud.setOrUnsetTag(obj.Tag, uo.ResolveUnsetMode(uo.Tag))
 	ud.setOrUnsetProfile(obj.Profile, uo.ResolveUnsetMode(uo.Profile))
 	ud.setOrUnsetRef_date(obj.RefDate, uo.ResolveUnsetMode(uo.RefDate))
+	ud.setOrUnsetWith_link_card(obj.WithLinkCard, uo.ResolveUnsetMode(uo.WithLinkCard))
 	ud.setOrUnsetGroups(obj.Groups, uo.ResolveUnsetMode(uo.Groups))
 	ud.setOrUnsetLink(&obj.Link, uo.ResolveUnsetMode(uo.Link))
 	ud.setOrUnsetContent(obj.Content, uo.ResolveUnsetMode(uo.Content))
@@ -603,6 +609,52 @@ func UpdateWithRef_date(p string) UpdateOption {
 
 // @tpm-schematics:start-region("ref-date-field-update-section")
 // @tpm-schematics:end-region("ref-date-field-update-section")
+
+// SetWith_link_card No Remarks
+func (ud *UpdateDocument) SetWith_link_card(p bool) *UpdateDocument {
+	mName := fmt.Sprintf(WithLinkCardFieldName)
+	ud.Set().Add(func() bson.E {
+		return bson.E{Key: mName, Value: p}
+	})
+	return ud
+}
+
+// UnsetWith_link_card No Remarks
+func (ud *UpdateDocument) UnsetWith_link_card() *UpdateDocument {
+	mName := fmt.Sprintf(WithLinkCardFieldName)
+	ud.Unset().Add(func() bson.E {
+		return bson.E{Key: mName, Value: ""}
+	})
+	return ud
+}
+
+// setOrUnsetWith_link_card No Remarks
+func (ud *UpdateDocument) setOrUnsetWith_link_card(p bool, um UnsetMode) {
+	if p {
+		ud.SetWith_link_card(p)
+	} else {
+		switch um {
+		case KeepCurrent:
+		case UnsetData:
+			ud.UnsetWith_link_card()
+		case SetData2Default:
+			ud.UnsetWith_link_card()
+		}
+	}
+}
+
+func UpdateWithWith_link_card(p bool) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p {
+			ud.SetWith_link_card(p)
+		} else {
+			ud.UnsetWith_link_card()
+		}
+	}
+}
+
+// @tpm-schematics:start-region("with-link-card-field-update-section")
+// @tpm-schematics:end-region("with-link-card-field-update-section")
 
 // SetGroups No Remarks
 func (ud *UpdateDocument) SetGroups(p []string) *UpdateDocument {

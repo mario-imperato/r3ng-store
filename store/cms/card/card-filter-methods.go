@@ -4,8 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/mario-imperato/r3ng-store/store/commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
+
+	"github.com/mario-imperato/r3ng-store/store/commons"
 )
 
 // @tpm-schematics:start-region("top-file-section")
@@ -348,6 +349,22 @@ func (ca *Criteria) AndRefDateIn(p []string) *Criteria {
 
 // @tpm-schematics:start-region("ref-date-field-filter-section")
 // @tpm-schematics:end-region("ref-date-field-filter-section")
+
+/*
+ * filter-bool template: with_link_card
+ */
+
+// AndWithLinkCardIs No Remarks
+func (ca *Criteria) AndWithLinkCardIs(p bool) *Criteria {
+
+	mName := fmt.Sprintf(WithLinkCardFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: p} }
+	*ca = append(*ca, c)
+	return ca
+}
+
+// @tpm-schematics:start-region("with-link-card-field-filter-section")
+// @tpm-schematics:end-region("with-link-card-field-filter-section")
 
 // @tpm-schematics:start-region("bottom-file-section")
 

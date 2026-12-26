@@ -67,7 +67,7 @@ func (s FileSet) PrimaryVariant() (commons.FileRef, error) {
 		Ht:          s.Variants[0].Ht,
 		Url:         s.Variants[0].Url,
 		Role:        s.Variants[0].Role,
-		FileSetId:   s.Variants[0].FileSetId,
+		FileSetId:   s.OId.Hex(),
 		NumVariants: int32(len(s.Variants)),
 	}, nil
 
