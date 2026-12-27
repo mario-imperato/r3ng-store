@@ -12,7 +12,7 @@ import (
 )
 
 func UpdateByPk(collection *mongo.Collection, domain, site, bid string, mustFind bool, updateOpts ...UpdateOption) (bool, error) {
-	const semLogContext = "program::update-program-by-pk"
+	const semLogContext = semLogPackageContext + "update-by-pk"
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

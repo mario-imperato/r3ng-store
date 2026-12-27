@@ -2,8 +2,10 @@ package card
 
 import (
 	"fmt"
-	"go.mongodb.org/mongo-driver/v2/bson"
 	"time"
+
+	"github.com/mario-imperato/r3ng-store/store/cms/cms_commons"
+	"go.mongodb.org/mongo-driver/v2/bson"
 
 	"github.com/mario-imperato/r3ng-store/store/commons"
 )
@@ -749,7 +751,7 @@ func UpdateWithLink(p *commons.Href) UpdateOption {
 // @tpm-schematics:end-region("link-field-update-section")
 
 // SetContent No Remarks
-func (ud *UpdateDocument) SetContent(p []Content) *UpdateDocument {
+func (ud *UpdateDocument) SetContent(p []cms_commons.Content) *UpdateDocument {
 	mName := fmt.Sprintf(ContentFieldName)
 	ud.Set().Add(func() bson.E {
 		return bson.E{Key: mName, Value: p}
@@ -767,7 +769,7 @@ func (ud *UpdateDocument) UnsetContent() *UpdateDocument {
 }
 
 // setOrUnsetContent No Remarks - here2
-func (ud *UpdateDocument) setOrUnsetContent(p []Content, um UnsetMode) {
+func (ud *UpdateDocument) setOrUnsetContent(p []cms_commons.Content, um UnsetMode) {
 	if len(p) > 0 {
 		ud.SetContent(p)
 	} else {
@@ -781,7 +783,7 @@ func (ud *UpdateDocument) setOrUnsetContent(p []Content, um UnsetMode) {
 	}
 }
 
-func UpdateWithContent(p []Content) UpdateOption {
+func UpdateWithContent(p []cms_commons.Content) UpdateOption {
 	return func(ud *UpdateDocument) {
 		if len(p) > 0 {
 			ud.SetContent(p)

@@ -387,4 +387,16 @@ func (ca *Criteria) AndEnabled(enabled bool) *Criteria {
 	return ca
 }
 
+func (ca *Criteria) AndGroupsContains(p string) *Criteria {
+
+	if p == "" {
+		return ca
+	}
+
+	mName := fmt.Sprintf(GroupsFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: p} }
+	*ca = append(*ca, c)
+	return ca
+}
+
 // @tpm-schematics:end-region("bottom-file-section")

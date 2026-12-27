@@ -4,7 +4,7 @@ attributes:
     type: string
   - name: mode
     type: string
-  - name: page_bid
+  - name: route
     type: string
   - name: url
     type: string

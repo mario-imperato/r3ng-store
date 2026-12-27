@@ -12,10 +12,14 @@ tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Href --out-
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name UserRole --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name SysInfo --out-dir ../.. --with-format
 
+# cms_commons
+tpm-morphia-cli gen entity --schema-file ./cms_commons/schema.yml --name Content --out-dir ../.. --with-format
+
 # api-cms
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Card --out-dir ../.. --with-format
-tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Content --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name FileSet --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./cms/schema.yml --name Page --out-dir ../.. --with-format
+
 
 # api-core
 tpm-morphia-cli gen entity --schema-file ./system/schema.yml --name sequence --out-dir ../.. --with-format

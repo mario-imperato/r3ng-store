@@ -96,6 +96,7 @@ db[collectionName].insertOne(
         ,"properties": [
             { "key": "home-activity", "value": "Home Page Attivita'", "order": 0, "kind": "string" },
             { "key": "home-articles", "value": "Home page articoli", "order": 0, "kind": "string" },
+            { "key": "home-videos", "value": "Home page videos", "order": 0, "kind": "string" },
         ],
         "sys_info": {
             "created_at": new Date(),
