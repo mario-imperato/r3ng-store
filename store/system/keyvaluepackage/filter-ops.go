@@ -60,7 +60,7 @@ func filterByDomainSiteNameCategories(domain, site, pkgName string, categories [
 	if domain == store.RootDomain {
 		criteria.AndScopeEqTo(store.RootDomain)
 	} else {
-		if site == store.SiteWildCard {
+		if site == store.SiteWildCard || site == store.UnassignedTargetSite {
 			criteria.AndScopeIn([]string{
 				store.RootDomain,
 				fmt.Sprintf("%s/%s", store.RootDomain, domain)})

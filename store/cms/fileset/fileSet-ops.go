@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common/util"
+	"github.com/mario-imperato/r3ng-store/store/commons"
 	"github.com/rs/zerolog/log"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -31,5 +32,26 @@ func MarkSysinfoStatus(coll *mongo.Collection, id bson.ObjectID, st string) erro
 		return err
 	}
 
+	return nil
+}
+
+func MarkStatusFilesetIn(coll *mongo.Collection, fileRefs commons.FileRefs, st string) error {
+	const semLogContext = semLogPackageContext + "mark-files-status"
+
+	fsids := fileRefs.DistinctFileSetIds()
+	for _, fsid := range fsids {
+		oid, err := bson.ObjectIDFromHex(fsid)
+		if err == nil {
+			err = MarkSysinfoStatus(coll, oid, st)
+			if err != nil {
+				log.Error().Err(err).Msg(semLogContext)
+				return err
+			}
+		} else {
+			log.Error().Err(err).Msg(semLogContext)
+		}
+	}
+
+	log.Info().Int("num-dels", len(fsids)).Msg(semLogContext)
 	return nil
 }

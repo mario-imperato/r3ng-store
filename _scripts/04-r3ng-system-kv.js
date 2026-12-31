@@ -104,3 +104,25 @@ db[collectionName].insertOne(
             "modified_at": new Date()
         }
     });
+
+db[collectionName].insertOne(
+    {
+        "scope": "root/cvf",
+        "_bid": "card-profile",
+        "_et": "kv",
+        "category": "sys-general",
+        "description": "Lista profili Card",
+        "inherit": false
+        ,"properties": [
+            { "key": "carousel", "value": "Carousel", "order": 0, "kind": "string" },
+            { "key": "general", "value": "Generale", "order": 0, "kind": "string" },
+            { "key": "link-card", "value": "Link Card", "order": 0, "kind": "string" },
+            { "key": "organization", "value": "Organization", "order": 0, "kind": "string" },
+            { "key": "video", "value": "video", "order": 0, "kind": "string" },
+        ],
+        "sys_info": {
+            "created_at": new Date(),
+            "status": "active",
+            "modified_at": new Date()
+        }
+    });

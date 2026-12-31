@@ -6,9 +6,12 @@ tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name App --out-d
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BidTextPair --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name BucketKeyPair --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name CodeTextPair --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Contact --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileInfo --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name FileRef --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Href --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name OrgInfo --out-dir ../.. --with-format
+tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name Poi --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name UserRole --out-dir ../.. --with-format
 tpm-morphia-cli gen entity --schema-file ./commons/schema.yml --name SysInfo --out-dir ../.. --with-format
 

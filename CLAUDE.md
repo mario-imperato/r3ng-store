@@ -51,7 +51,7 @@ overwritten by the next `gen-model.sh` run. Hand-written constants, helper metho
 filter logic, and enum values (e.g. the `ProfileCarousel`/`FormResponseOK` consts in
 `store/cms/card/card.go`, or the custom filter in `FindByPk`) all live inside regions.
 When adding hand-written code to a generated file, place it inside the appropriate region or
-it will be lost. Fully hand-written files (no markers, e.g. `store/system/sequence/ops.go`,
+it will be lost. Fully hand-written files (no markers, e.g. `store/system/sequence/sequence-ops.go`,
 `buf-range.go`, `store/definitions.go`) are safe to edit anywhere.
 
 ### Per-entity generated file set

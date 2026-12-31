@@ -1,0 +1,8 @@
+name: Contact
+attributes:
+  - name: type
+    type: string
+  - name: info
+    type: string
+  - name: notes
+    type: string

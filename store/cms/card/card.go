@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/mario-imperato/r3ng-store/store/cms/cms_commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 import "github.com/mario-imperato/r3ng-store/store/commons"
+import "github.com/mario-imperato/r3ng-store/store/cms_commons"
 
 // @tpm-schematics:start-region("top-file-section")
 
@@ -19,11 +19,12 @@ const (
 	SequenceFormat       = "CRD%012d"
 	semLogPackageContext = "card::"
 
-	ProfileCarousel = "carousel"
-	ProfileGeneral  = "general"
-	ProfileLinkCard = "link-card"
-	ProfileVideo    = "video"
-	FormResponseOK  = http.StatusOK
+	ProfileCarousel     = "carousel"
+	ProfileGeneral      = "general"
+	ProfileLinkCard     = "link-card"
+	ProfileVideo        = "video"
+	ProfileOrganization = "organization"
+	FormResponseOK      = http.StatusOK
 )
 
 // @tpm-schematics:end-region("top-file-section")
@@ -40,21 +41,22 @@ type Card struct {
 	RefDate      string                `json:"ref_date,omitempty" bson:"ref_date,omitempty" yaml:"ref_date,omitempty"`
 	WithLinkCard bool                  `json:"with_link_card,omitempty" bson:"with_link_card,omitempty" yaml:"with_link_card,omitempty"`
 	Groups       []string              `json:"groups,omitempty" bson:"groups,omitempty" yaml:"groups,omitempty"`
-	Link         commons.Href          `json:"link,omitempty" bson:"link,omitempty" yaml:"link,omitempty"`
+	Link         commons.Href          `json:"link" bson:"link,omitempty" yaml:"link,omitempty"`
 	Content      []cms_commons.Content `json:"content,omitempty" bson:"content,omitempty" yaml:"content,omitempty"`
 	Attachments  commons.FileRefs      `json:"attachments,omitempty" bson:"attachments,omitempty" yaml:"attachments,omitempty"`
 	Pictures     commons.FileRefs      `json:"pictures,omitempty" bson:"pictures,omitempty" yaml:"pictures,omitempty"`
 	Gallery      commons.FileRefs      `json:"gallery,omitempty" bson:"gallery,omitempty" yaml:"gallery,omitempty"`
 	SeeAlso      []commons.Href        `json:"see_also,omitempty" bson:"see_also,omitempty" yaml:"see_also,omitempty"`
 	YtVideos     []string              `json:"yt_videos,omitempty" bson:"yt_videos,omitempty" yaml:"yt_videos,omitempty"`
-	SysInfo      commons.SysInfo       `json:"sys_info,omitempty" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
+	OrgInfo      commons.OrgInfo       `json:"org_info" bson:"org_info,omitempty" yaml:"org_info,omitempty"`
+	SysInfo      commons.SysInfo       `json:"sys_info" bson:"sys_info,omitempty" yaml:"sys_info,omitempty"`
 
 	// @tpm-schematics:start-region("struct-section")
 	// @tpm-schematics:end-region("struct-section")
 }
 
 func (s Card) IsZero() bool {
-	return s.OId == bson.NilObjectID && s.Bid == "" && s.Et == "" && s.Domain == "" && s.Site == "" && s.SysTitle == "" && s.Tag == "" && s.Profile == "" && s.RefDate == "" && !s.WithLinkCard && len(s.Groups) == 0 && s.Link.IsZero() && len(s.Content) == 0 && len(s.Attachments) == 0 && len(s.Pictures) == 0 && len(s.Gallery) == 0 && len(s.SeeAlso) == 0 && len(s.YtVideos) == 0 && s.SysInfo.IsZero()
+	return s.OId == bson.NilObjectID && s.Bid == "" && s.Et == "" && s.Domain == "" && s.Site == "" && s.SysTitle == "" && s.Tag == "" && s.Profile == "" && s.RefDate == "" && !s.WithLinkCard && len(s.Groups) == 0 && s.Link.IsZero() && len(s.Content) == 0 && len(s.Attachments) == 0 && len(s.Pictures) == 0 && len(s.Gallery) == 0 && len(s.SeeAlso) == 0 && len(s.YtVideos) == 0 && s.OrgInfo.IsZero() && s.SysInfo.IsZero()
 }
 
 type QueryResult struct {
@@ -94,6 +96,20 @@ type YtVideosFormResponse struct {
 	Message     string              `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
 	FieldErrors []FormResponseError `json:"fieldErrors,omitempty" bson:"fieldErrors,omitempty" yaml:"fieldErrors,omitempty"`
 	YtVideos    []string            `json:"yt_videos,omitempty" bson:"yt_videos,omitempty" yaml:"yt_videos,omitempty"`
+}
+
+type ContactsFormResponse struct {
+	Status      int                 `json:"status,omitempty" bson:"status,omitempty" yaml:"status,omitempty"`
+	Message     string              `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
+	FieldErrors []FormResponseError `json:"fieldErrors,omitempty" bson:"fieldErrors,omitempty" yaml:"fieldErrors,omitempty"`
+	Contacts    []commons.Contact   `json:"contacts,omitempty" bson:"contacts,omitempty" yaml:"contacts,omitempty"`
+}
+
+type PointsOfInterestFormResponse struct {
+	Status           int                 `json:"status,omitempty" bson:"status,omitempty" yaml:"status,omitempty"`
+	Message          string              `json:"message,omitempty" bson:"message,omitempty" yaml:"message,omitempty"`
+	FieldErrors      []FormResponseError `json:"fieldErrors,omitempty" bson:"fieldErrors,omitempty" yaml:"fieldErrors,omitempty"`
+	PointsOfInterest []commons.Poi       `json:"points_of_interest,omitempty" bson:"points_of_interest,omitempty" yaml:"points_of_interest,omitempty"`
 }
 
 func LinkCardBidOfCard(bid string) string {
@@ -145,6 +161,35 @@ func (s Card) LinkCard() Card {
 			ModifiedAt: 0,
 			// ValidFrom:  "",
 			// ValidTo:    "",
+		},
+	}
+}
+
+func NewCard(domain, site, bid string, profile, title string) *Card {
+	return &Card{
+		Bid:          bid,
+		Et:           EntityType,
+		Domain:       domain,
+		Site:         site,
+		SysTitle:     title,
+		Tag:          "",
+		Profile:      profile,
+		RefDate:      "",
+		WithLinkCard: false,
+		Groups:       nil,
+		Link: commons.Href{
+			Mode: commons.HrefModeNone,
+		},
+		Content: []cms_commons.Content{
+			{
+				Lang:  "it",
+				Title: title,
+			},
+		},
+		OrgInfo: commons.OrgInfo{},
+		SysInfo: commons.SysInfo{
+			Status:    "disabled",
+			CreatedAt: bson.NewDateTimeFromTime(time.Now()),
 		},
 	}
 }

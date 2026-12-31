@@ -3,7 +3,7 @@ package page
 import (
 	"net/http"
 
-	"github.com/mario-imperato/r3ng-store/store/cms/cms_commons"
+	"github.com/mario-imperato/r3ng-store/store/cms_commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 import "github.com/mario-imperato/r3ng-store/store/commons"

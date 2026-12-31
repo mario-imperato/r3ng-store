@@ -1,0 +1,22 @@
+name: OrgInfo
+attributes:
+- name: name
+  type: string
+- name: info
+  type: string
+- name: copyright
+  type: string
+- name: points_of_interest
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: Poi
+- name: contacts
+  type: array
+  item:
+    type: struct
+    struct-ref:
+      name: Contact
+- name: pennant
+  type: string

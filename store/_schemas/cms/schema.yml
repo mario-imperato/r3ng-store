@@ -2,6 +2,7 @@ module: github.com/mario-imperato/r3ng-store
 package: github.com/mario-imperato/r3ng-store/store/cms
 imports:
   - ../commons/schema.yml
+  - ../cms_commons/schema.yml
 entities:
 - file-name: ./page.yml
   document: true

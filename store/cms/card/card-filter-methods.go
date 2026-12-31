@@ -4,9 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"go.mongodb.org/mongo-driver/v2/bson"
-
 	"github.com/mario-imperato/r3ng-store/store/commons"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // @tpm-schematics:start-region("top-file-section")
@@ -307,6 +306,20 @@ func (ca *Criteria) AndProfileIn(p []string) *Criteria {
 }
 
 // @tpm-schematics:start-region("profile-field-filter-section")
+
+// AndProfileNotEqTo No Remarks
+func (ca *Criteria) AndProfileNotEqTo(p string) *Criteria {
+
+	if p == "" {
+		return ca
+	}
+
+	mName := fmt.Sprintf(ProfileFieldName)
+	c := func() bson.E { return bson.E{Key: mName, Value: bson.D{{"$ne", p}}} }
+	*ca = append(*ca, c)
+	return ca
+}
+
 // @tpm-schematics:end-region("profile-field-filter-section")
 
 /*

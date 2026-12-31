@@ -5,9 +5,14 @@ entities:
 - file-name: ./bid-text-pair.yml
 - file-name: ./bucket-key-pair.yml
 - file-name: ./code-text-pair.yml
+- file-name: ./contact.yml
 - file-name: ./file-info.yml
 - file-name: ./file-ref.yml
+- file-name: ./geo-point.yml
+  package: github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common/geojson
 - file-name: ./h-ref.yml
+- file-name: ./org-info.yml
+- file-name: ./poi.yml
 - file-name: ./sys-info.yml
 - file-name: ./user-role.yml
 

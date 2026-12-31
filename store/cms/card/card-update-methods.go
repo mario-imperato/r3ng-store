@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/mario-imperato/r3ng-store/store/cms/cms_commons"
 	"go.mongodb.org/mongo-driver/v2/bson"
 
+	"github.com/mario-imperato/r3ng-store/store/cms_commons"
 	"github.com/mario-imperato/r3ng-store/store/commons"
 )
 
@@ -49,6 +49,7 @@ type UnsetOptions struct {
 	Gallery      UnsetMode
 	SeeAlso      UnsetMode
 	YtVideos     UnsetMode
+	OrgInfo      UnsetMode
 	SysInfo      UnsetMode
 }
 
@@ -155,6 +156,11 @@ func WithYtVideosUnsetMode(m UnsetMode) UnsetOption {
 		uopt.YtVideos = m
 	}
 }
+func WithOrgInfoUnsetMode(m UnsetMode) UnsetOption {
+	return func(uopt *UnsetOptions) {
+		uopt.OrgInfo = m
+	}
+}
 func WithSysInfoUnsetMode(m UnsetMode) UnsetOption {
 	return func(uopt *UnsetOptions) {
 		uopt.SysInfo = m
@@ -203,6 +209,7 @@ func GetUpdateDocument(obj *Card, opts ...UnsetOption) UpdateDocument {
 	ud.setOrUnsetGallery(obj.Gallery, uo.ResolveUnsetMode(uo.Gallery))
 	ud.setOrUnsetSee_also(obj.SeeAlso, uo.ResolveUnsetMode(uo.SeeAlso))
 	ud.setOrUnsetYt_videos(obj.YtVideos, uo.ResolveUnsetMode(uo.YtVideos))
+	ud.setOrUnsetOrg_info(&obj.OrgInfo, uo.ResolveUnsetMode(uo.OrgInfo))
 	ud.setOrUnsetSys_info(&obj.SysInfo, uo.ResolveUnsetMode(uo.SysInfo))
 
 	return ud
@@ -1026,6 +1033,52 @@ func UpdateWithYt_videos(p []string) UpdateOption {
 // @tpm-schematics:start-region("yt-videos-field-update-section")
 // @tpm-schematics:end-region("yt-videos-field-update-section")
 
+// SetOrg_info No Remarks
+func (ud *UpdateDocument) SetOrg_info(p *commons.OrgInfo) *UpdateDocument {
+	mName := fmt.Sprintf(OrgInfoFieldName)
+	ud.Set().Add(func() bson.E {
+		return bson.E{Key: mName, Value: p}
+	})
+	return ud
+}
+
+// UnsetOrg_info No Remarks
+func (ud *UpdateDocument) UnsetOrg_info() *UpdateDocument {
+	mName := fmt.Sprintf(OrgInfoFieldName)
+	ud.Unset().Add(func() bson.E {
+		return bson.E{Key: mName, Value: ""}
+	})
+	return ud
+}
+
+// setOrUnsetOrg_info No Remarks - here2
+func (ud *UpdateDocument) setOrUnsetOrg_info(p *commons.OrgInfo, um UnsetMode) {
+	if p != nil && !p.IsZero() {
+		ud.SetOrg_info(p)
+	} else {
+		switch um {
+		case KeepCurrent:
+		case UnsetData:
+			ud.UnsetOrg_info()
+		case SetData2Default:
+			ud.UnsetOrg_info()
+		}
+	}
+}
+
+func UpdateWithOrg_info(p *commons.OrgInfo) UpdateOption {
+	return func(ud *UpdateDocument) {
+		if p != nil && !p.IsZero() {
+			ud.SetOrg_info(p)
+		} else {
+			ud.UnsetOrg_info()
+		}
+	}
+}
+
+// @tpm-schematics:start-region("org-info-field-update-section")
+// @tpm-schematics:end-region("org-info-field-update-section")
+
 // SetSys_info No Remarks
 func (ud *UpdateDocument) SetSys_info(p *commons.SysInfo) *UpdateDocument {
 	mName := fmt.Sprintf(SysInfoFieldName)
@@ -1093,10 +1146,14 @@ func UpdateWithModifiedAtNow() UpdateOption {
 
 func UpdateWithSysinfoValidFrom(p string) UpdateOption {
 	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(SysInfo_ValidFromFieldName)
 		if p != "" {
-			mName := fmt.Sprintf(SysInfo_ValidFromFieldName)
 			ud.Set().Add(func() bson.E {
 				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
 			})
 		}
 	}
@@ -1104,10 +1161,14 @@ func UpdateWithSysinfoValidFrom(p string) UpdateOption {
 
 func UpdateWithSysinfoValidTo(p string) UpdateOption {
 	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(SysInfo_ValidToFieldName)
 		if p != "" {
-			mName := fmt.Sprintf(SysInfo_ValidToFieldName)
 			ud.Set().Add(func() bson.E {
 				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
 			})
 		}
 	}
@@ -1116,4 +1177,96 @@ func UpdateWithSysinfoValidTo(p string) UpdateOption {
 // @tpm-schematics:end-region("sys-info-field-update-section")
 
 // @tpm-schematics:start-region("bottom-file-section")
+
+// UpdateWithOrgInfoName No Remarks
+func UpdateWithOrgInfoName(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_NameFieldName)
+		if p != "" {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
+func UpdateWithOrgInfoInfo(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_InfoFieldName)
+		if p != "" {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
+func UpdateWithOrgInfoCopyright(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_CopyrightFieldName)
+		if p != "" {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
+func UpdateWithOrgInfoPennant(p string) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_PennantFieldName)
+		if p != "" {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
+func UpdateWithOrgInfoContacts(p []commons.Contact) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_ContactsFieldName)
+		if len(p) > 0 {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
+func UpdateWithOrgInfoPointsOfInterest(p []commons.Poi) UpdateOption {
+	return func(ud *UpdateDocument) {
+		mName := fmt.Sprintf(OrgInfo_PointsOfInterestFieldName)
+		if len(p) > 0 {
+			ud.Set().Add(func() bson.E {
+				return bson.E{Key: mName, Value: p}
+			})
+		} else {
+			ud.Unset().Add(func() bson.E {
+				return bson.E{Key: mName, Value: ""}
+			})
+		}
+	}
+}
+
 // @tpm-schematics:end-region("bottom-file-section")

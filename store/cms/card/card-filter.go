@@ -18,10 +18,12 @@ type QueryOptions struct {
 	SearchTerm    string `form:"ssearch" query:"ssearch" json:"ssearch,omitempty" bson:"ssearch,omitempty" yaml:"ssearch,omitempty"`
 	WithCount     bool   `form:"withCount" query:"withCount" json:"withCount,omitempty" bson:"withCount,omitempty" yaml:"withCount,omitempty"`
 	// @tpm-schematics:start-region("query-options-struct-section")
-	Profile string `form:"profile" query:"profile" json:"profile,omitempty" bson:"profile,omitempty" yaml:"profile,omitempty"`
-	Enabled bool   `form:"enabled" query:"enabled" json:"enabled,omitempty" bson:"enabled,omitempty" yaml:"enabled,omitempty"`
-	Mode    string `form:"mode" query:"mode" json:"mode,omitempty" bson:"mode,omitempty" yaml:"mode,omitempty"`
-	Group   string `form:"group" query:"group" json:"group,omitempty" bson:"group,omitempty" yaml:"group,omitempty"`
+	Profile         string `form:"profile" query:"profile" json:"profile,omitempty" bson:"profile,omitempty" yaml:"profile,omitempty"`
+	Enabled         bool   `form:"enabled" query:"enabled" json:"enabled,omitempty" bson:"enabled,omitempty" yaml:"enabled,omitempty"`
+	Mode            string `form:"mode" query:"mode" json:"mode,omitempty" bson:"mode,omitempty" yaml:"mode,omitempty"`
+	Group           string `form:"group" query:"group" json:"group,omitempty" bson:"group,omitempty" yaml:"group,omitempty"`
+	WithLinkCard    bool   `form:"with_link_card" query:"with_link_card" json:"with_link_card,omitempty" bson:"with_link_card,omitempty" yaml:"with_link_card,omitempty"`
+	WithDomainCards bool   `form:"with_domain_cards" query:"with_domain_cards" json:"with_domain_cards,omitempty" bson:"with_domain_cards,omitempty" yaml:"with_domain_cards,omitempty"`
 	// @tpm-schematics:end-region("query-options-struct-section")
 }
 

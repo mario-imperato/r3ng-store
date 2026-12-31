@@ -1,0 +1,24 @@
+name: Poi
+attributes:
+  - name: type
+    type: string
+  - name: country
+    struct-ref:
+      name: BidTextPair
+    type: struct
+  - name: zip_code
+    type: string
+  - name: townhall
+    struct-ref:
+      name: BidTextPair
+    type: struct
+  - name: county
+    struct-ref:
+      name: BidTextPair
+    type: struct
+  - name: address
+    type: string
+  - name: location
+    struct-ref:
+      name: GeoPoint
+    type: struct

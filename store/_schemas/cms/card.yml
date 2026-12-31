@@ -79,6 +79,10 @@ attributes:
   type: array
   item:
     type: string
+- name: org_info
+  type: struct
+  struct-ref:
+    name: OrgInfo
 - name: sys_info
   struct-ref:
     name: SysInfo
