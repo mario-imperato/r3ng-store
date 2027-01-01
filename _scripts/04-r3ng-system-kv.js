@@ -94,9 +94,11 @@ db[collectionName].insertOne(
         "description": "Lista Gruppi Card",
         "inherit": false
         ,"properties": [
-            { "key": "home-activity", "value": "Home Page Attivita'", "order": 0, "kind": "string" },
-            { "key": "home-articles", "value": "Home page articoli", "order": 0, "kind": "string" },
-            { "key": "home-videos", "value": "Home page videos", "order": 0, "kind": "string" },
+            { "key": "home-activity", "value": "Sezione attività pagina Home", "order": 0, "kind": "string" },
+            { "key": "activity", "value": "Attivita'", "order": 0, "kind": "string" },
+            { "key": "home-articles", "value": "Sezione Notizie pagina Home", "order": 0, "kind": "string" },
+            { "key": "articles", "value": "Notizie", "order": 0, "kind": "string" },
+            { "key": "home-videos", "value": "Sezione video pagina Home", "order": 0, "kind": "string" },
         ],
         "sys_info": {
             "created_at": new Date(),
@@ -136,7 +138,7 @@ db[collectionName].insertOne(
         "description": "Lista Rotte Pagine",
         "inherit": false
         ,"properties": [
-            { "key": "/articles", "value": "Articoli", "order": 0, "kind": "string" }
+            { "key": "/card-list", "value": "Notizie", "order": 0, "kind": "string" }
         ],
         "sys_info": {
             "created_at": new Date(),
