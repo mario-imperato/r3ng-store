@@ -11,6 +11,7 @@ entities:
 - file-name: ./geo-point.yml
   package: github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common/geojson
 - file-name: ./h-ref.yml
+- file-name: ./name-value-pair.yml
 - file-name: ./org-info.yml
 - file-name: ./poi.yml
 - file-name: ./sys-info.yml

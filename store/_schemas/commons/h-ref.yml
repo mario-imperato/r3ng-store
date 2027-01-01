@@ -8,3 +8,9 @@ attributes:
     type: string
   - name: url
     type: string
+  - name: query_params
+    type: array
+    item:
+      type: struct
+      struct-ref:
+        name: NameValuePair

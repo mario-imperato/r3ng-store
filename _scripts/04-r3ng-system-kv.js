@@ -126,3 +126,21 @@ db[collectionName].insertOne(
             "modified_at": new Date()
         }
     });
+
+db[collectionName].insertOne(
+    {
+        "scope": "root/cvf",
+        "_bid": "page-route",
+        "_et": "kv",
+        "category": "sys-general",
+        "description": "Lista Rotte Pagine",
+        "inherit": false
+        ,"properties": [
+            { "key": "/articles", "value": "Articoli", "order": 0, "kind": "string" }
+        ],
+        "sys_info": {
+            "created_at": new Date(),
+            "status": "active",
+            "modified_at": new Date()
+        }
+    });

@@ -1,0 +1,6 @@
+name: NameValuePair
+attributes:
+- name: name
+  type: string
+- name: value
+  type: string
